@@ -1,0 +1,251 @@
+/* Shared surfaces and control states, loaded after feature styles. */
+html[data-theme="light"] {
+  --bg:#f5f5f7; --bg-deep:#f0f0f2; --panel:#f8f9fa; --panel-1:#fff;
+  --panel-2:#f2f3f5; --panel-3:#fff; --surface:#fff;
+  --line:#d8dade; --line-soft:#e5e5e7; --text:#1d1d1f; --text-2:#414348;
+  --muted:#62656b; --dim:#62656b; --accent:#006f65; --action:#008577;
+  --accent-soft:#def2ee; --hover:#eaecef; --ring:#00796c;
+  --warn:#975600; --danger:#b32635; --shadow:0 15px 55px #15243926,0 2px 8px #15243910;
+  color-scheme:light;
+}
+html[data-theme="dark"] {
+  --bg:#1b1c1e; --bg-deep:#191a1c; --panel:#222326; --panel-1:#2a2b2e;
+  --panel-2:#303135; --panel-3:#303135; --surface:#292a2d;
+  --line:#444549; --line-soft:#393a3e; --text:#f5f5f7; --text-2:#dedee2;
+  --muted:#bfc1c6; --dim:#abaeb5; --accent:#69e1cb; --action:#008577;
+  --accent-soft:#18443f; --hover:#36373b; --ring:#69e1cb;
+  --warn:#ffc471; --danger:#ff8991; --shadow:0 16px 55px #0007,0 2px 8px #0002;
+  color-scheme:dark;
+}
+html[data-theme] { --radius-sm:6px; --radius:10px; font-variant-numeric:tabular-nums; }
+body { font-size:13px }
+.app [hidden] {display:none}
+.app :is(button,input,select,textarea) { transition:background-color 140ms,color 140ms,border-color 140ms,box-shadow 140ms }
+.app :is(input,select,textarea) { min-width:0; font-family:inherit; accent-color:var(--action) }
+.app :is(button,input,select,textarea,[tabindex]):focus-visible {outline:2px solid var(--ring);outline-offset:1px}
+.app button:disabled { opacity:.43; cursor:default }
+.app button:not(:disabled):hover {filter:brightness(.96)}
+html[data-theme] .app {background:var(--bg)}
+.app * {scrollbar-width:thin; scrollbar-color:color-mix(in srgb,var(--muted) 40%,transparent) transparent}
+.app :is(.sidebar,.inspector,.insp-tabs,.tool-rail,.path-rail,.tool-options,.preview-head,.statusbar,.side-foot,.side-head,.modal-foot) {
+  background:var(--panel);border-color:var(--line-soft)
+}
+.app :is(.titlebar,.toolbar) { background:var(--bg);border-color:var(--line-soft);backdrop-filter:none }
+.app .titlebar {height:44px;flex:0 0 44px;padding:0 14px 0 84px;grid-template-columns:1fr minmax(0,40%) 1fr}
+.titlebar .titlebar-center {justify-content:center;transform:translateX(-35px)}
+.app .doc-name {font-size:13px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.app .brand-mark,.app .about-mark {background:var(--action);box-shadow:none;color:white}
+.app .brand-mark {width:23px;height:23px;border-radius:6px}
+.app .brand-name {font-size:13px;letter-spacing:0}
+.app .brand-sub {color:var(--muted);font-size:11px}
+.app .badge-sample {color:var(--muted);border:none;background:var(--hover);font-size:11px;flex:none}
+.save-action,.export-action {height:27px;display:flex;align-items:center;gap:5px;padding:0 13px;border-radius:7px;font-size:12px;font-weight:500}
+.save-action {background:var(--surface);border:1px solid var(--line)}
+.export-action,.app .primary-btn,.app .primary-mini {background:var(--action);color:white;border:1px solid transparent;box-shadow:none;font-weight:500}
+.app .toolbar {height:42px;flex:0 0 42px;padding:0 12px 5px;gap:6px}
+.app .toolbar-spacer {flex:1}
+.app .view-tabs {background:var(--hover);padding:2px;height:30px;border-radius:8px;border:none;gap:0}
+.app .view-tab {height:26px;min-width:52px;padding:0 12px;font-size:12px;color:var(--text-2);border:none;border-radius:6px}
+.app .view-tab.active {background:var(--surface);color:var(--text);box-shadow:0 1px 3px #0002;font-weight:600}
+.app .ai-text-btn {height:28px;min-width:36px;background:transparent;color:var(--accent);box-shadow:none;border:1px solid var(--line);border-radius:7px;font-size:12px;font-weight:600}
+.app .ai-text-btn:hover {background:var(--accent-soft)}
+.app :is(.icon-btn,.rail-btn) {color:var(--text-2);border:0;border-radius:7px;background:transparent;box-shadow:none}
+.app :is(.icon-btn,.rail-btn):not(:disabled):hover {background:var(--hover);color:var(--text)}
+.app :is(.icon-btn,.rail-btn,.chip,.pill-btn,.preview-chip,.glyph-row,.palette-item).active {background:var(--accent-soft);border-color:transparent;color:var(--accent);box-shadow:none}
+.app .tool-rail .rail-btn.active {background:var(--action);color:white}
+.app :is(.master-picker,.interp,.searchbox,.preview-input) {background:var(--surface);border:1px solid var(--line);border-radius:7px;box-shadow:none}
+.app .master-picker {max-width:190px}
+.app .bare-select {font-size:12px;color:var(--text);max-width:145px}
+.app .interp {background:transparent;border:0}
+.app :is(.interp-label,.interp-value,.preview-size,.statusbar,.preview-sub,.hud-chip,.zoom-label,.preview-chip,.opt-label,.opt-value,.opt-readout,.opt-hint,.hint,.count) {font-size:11px}
+.app .studio-menu {position:fixed;inset:80px 12px auto auto;margin:0;width:206px;padding:6px;border-radius:12px;background:var(--surface);color:var(--text);border:1px solid var(--line);box-shadow:var(--shadow)}
+.studio-menu button {display:flex;align-items:center;justify-content:space-between;width:100%;padding:7px 10px;border-radius:6px;text-align:left}
+.studio-menu button:hover {background:var(--hover)}
+.studio-menu button[aria-pressed=true] {color:var(--accent)}
+.studio-menu hr,.menu-label {border:none;border-top:1px solid var(--line-soft);margin:5px 0}
+.menu-label {font-size:11px;color:var(--muted);padding:9px 10px 0}
+
+/* Split panes. Visual rules stay one pixel wide around a wider pointer target. */
+.workspace {position:relative;isolation:isolate}
+.app .sidebar {width:min(var(--sidebar-w),24vw);flex:0 0 min(var(--sidebar-w),24vw)}
+.app .inspector {width:min(var(--inspector-w),26vw);flex:0 0 min(var(--inspector-w),26vw)}
+.divider {position:relative;z-index:10;flex:none;width:8px;margin:0 -4px;cursor:col-resize;touch-action:none}
+.divider-bottom {position:absolute;left:0;right:0;top:-4px;height:8px;width:auto;margin:0;cursor:row-resize}
+.divider::before {content:"";position:absolute;inset:0 3px;border-radius:4px;transition:background-color 140ms}
+.divider-bottom::before {inset:3px 0}
+.divider:is(:hover,:active,:focus-visible)::before {background:var(--action)}
+.app .side-head {padding:12px 12px 8px}
+.app .searchbox {height:30px;gap:6px}
+.app .searchbox input {font-size:12px;color:var(--text);width:100%}
+.app input::placeholder,.app textarea::placeholder {color:var(--muted);opacity:1}
+.app .chips {padding:0 10px 10px;gap:3px 2px}
+.app .chip {border:none;font-size:11px;padding:0 6px;color:var(--text-2);height:24px;border-radius:6px;gap:4px}
+.app .chip span {font-size:10.5px;color:var(--muted)}
+.app .chip:hover,.app .glyph-row:hover:not(.active) {background:var(--hover)}
+.app .side-section-title {font-size:12px;color:var(--text);letter-spacing:0;font-weight:600;padding:0 14px}
+.app .glyph-row {height:44px;border-radius:8px;gap:10px}
+.app .glyph-row.active {box-shadow:inset 3px 0 var(--action)}
+.app .glyph-thumb {width:34px;height:34px;flex-basis:34px;border:0;background:var(--surface);border-radius:6px}
+.app .glyph-name {font-size:13px;font-weight:500}
+.app :is(.glyph-uni,.glyph-width,.glyph-key,.glyph-width.dim) {font-size:11px;color:var(--muted)}
+.app .ghost-btn {border:1px solid var(--line);background:var(--surface);color:var(--text-2);border-radius:7px;font-size:12px}
+.app .ghost-btn:hover {background:var(--hover)}
+.app .insp-tabs {display:flex;justify-content:space-between;padding:6px 9px 0;gap:0}
+.app .insp-tab {flex:1;padding:0 4px;font-size:12px;height:32px;border-radius:0}
+.app .insp-tab.active {background:transparent;font-weight:600;color:var(--accent)}
+.app .insp-body {padding-top:0}
+.app .insp-group {padding:10px 14px 9px}
+.group-head {display:flex;gap:4px;align-items:center;margin:0 0 8px -4px}
+.group-head:has([aria-expanded=false]) {margin-bottom:0}
+.group-toggle {display:grid;place-items:center;width:20px;height:20px;color:var(--muted);border-radius:5px}
+.group-toggle:hover {background:var(--hover)}
+.group-toggle[aria-expanded=true] svg {transform:rotate(90deg)}
+.app .insp-title {margin:0;flex:1;color:var(--text);font-size:12px;font-weight:600;letter-spacing:0;text-transform:none}
+.app .insp-title .count {font-size:11px;font-weight:400;color:var(--muted)}
+.app .field {min-width:0;margin-bottom:7px}
+.app .field>span:first-child {font-size:11.5px;color:var(--muted)}
+.app .field :is(input,select),.app .modal :is(input:not([type=checkbox],[type=radio],[type=range]),textarea,select) {
+  background:var(--surface);border:1px solid var(--line);color:var(--text);font-size:12px;border-radius:6px;box-shadow:none
+}
+.app .field :is(input,select) {height:28px;padding:4px 7px;width:100%}
+.app .field-row .field>span:first-child {font-size:11px;flex:none}
+.app .field :is(input,select):disabled {opacity:1;background:var(--panel-2);color:var(--muted)}
+.app .field:focus-within>span:first-child {color:var(--accent)}
+.app .toggle {font-size:11.5px}
+
+/* Editing tools and preview */
+.app .tool-rail {width:44px;flex:0 0 44px;overflow-y:auto;scrollbar-width:none;gap:4px}
+.app .rail-btn {width:31px;height:31px}
+.app .rail-foot {display:none}
+.context-row {display:flex;position:relative;flex:0 0 38px;min-width:0;z-index:7}
+.app .tool-options {flex:1;min-width:0;gap:6px;scrollbar-width:none}
+.tool-options>* {flex-shrink:0}
+.app .path-rail {flex:0 0 auto;flex-direction:row;width:auto;gap:4px;padding:0 6px;border:0;border-bottom:1px solid var(--line-soft)}
+.path-rail .rail-group {flex-direction:row;gap:1px}
+.path-rail .rail-btn {width:27px;height:27px}
+.path-rail .rail-sep {width:1px;height:18px;flex:none;margin:0 2px}
+.path-rail .rail-popover {top:36px;right:8px;left:auto;bottom:auto;background:var(--surface);box-shadow:var(--shadow)}
+.app .canvas-hud {pointer-events:none;gap:5px}
+.app .hud-chip {background:transparent;border:0;padding:0 3px;color:var(--muted);backdrop-filter:none}
+.app .hud-chip.accent {color:var(--accent);font-weight:600}
+.app .canvas-tools {top:auto;bottom:14px;right:14px;pointer-events:auto;background:var(--surface);gap:2px;border-radius:9px;padding:2px;border:1px solid var(--line-soft);box-shadow:0 2px 6px #0000000d}
+.app .canvas-tools .floating-btn {border:none;color:var(--text-2);background:transparent;border-left:1px solid var(--line-soft);border-radius:0}
+.app .previewbar {position:relative;flex:0 0 min(var(--preview-h),max(150px,calc(100vh - 538px)));background:var(--surface)}
+.app .preview-head {height:36px;flex:0 0 36px;padding:0 14px}
+.app .preview-title {font-size:12px;color:var(--text);font-weight:500}
+.app .preview-sub {font-weight:400}
+.app .live-dot {box-shadow:none;background:var(--action)}
+.app .live-dot.bad {background:var(--danger)}
+.app .preview-stage {padding:8px 24px;overflow:auto;gap:5px;justify-content:safe center;align-items:flex-start}
+.app .preview-stage.light {background:white}
+.app .preview-stage.dark {background:#17181a}
+.app .preview-text {flex:none}
+.app .preview-text.small {max-width:100%}
+.app .statusbar {flex:0 0 24px;height:24px;background:var(--bg);color:var(--muted)}
+@media(max-width:1220px) { .app .preview-presets {display:none} .app .brand-sub{display:none} .app .view-tab {min-width:42px;padding:0 8px} }
+@media(max-height:780px) { .app .rail-group {gap:1px} .app .tool-rail .rail-btn{height:27px} .app .tool-rail .rail-sep{margin:2px 0} }
+
+/* Browsing and spacing */
+.app :is(.overview,.kerning-view) {background:var(--bg);min-width:0;container-type:inline-size}
+.app .overview-head {flex-wrap:wrap;gap:12px}
+.app .overview-head h2 {font-size:18px;letter-spacing:0}
+.app .overview-head p {font-size:12px}
+.app .overview-actions {flex-wrap:wrap}
+.app :is(.glyph-card,.kerning-hero,.project-library-card,.picker-cell,.preset-card,.seed-option,.scope-option,.file-card,.export-summary,.ai-panel,.ai-preview-item) {
+  background:var(--surface);border-color:var(--line-soft);border-radius:10px;box-shadow:none
+}
+.app :is(.glyph-card,.picker-cell,.project-library-card,.preset-card):hover {border-color:var(--muted)}
+.app :is(.glyph-card,.preset-card,.seed-option,.scope-option,.picker-cell).active {border-color:var(--action);box-shadow:inset 0 0 0 1px var(--action)}
+.app :is(.glyph-card-uni,.glyph-card-foot,.rhythm-value,.legend-note,.kern-names,.kern-metrics,.pair-unit) {font-size:11px}
+.app .kerning-hero {padding:18px;gap:18px}
+.app .pair-preview {min-width:0}
+.app .kern-adjust {flex-wrap:wrap}
+@container (max-width:670px) {
+  .app .kerning-hero {flex-direction:column;padding:12px;gap:10px}
+  .app .pair-picker {width:100%;flex:auto;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .app .pair-pick-row {min-width:0}
+  .app .pair-pick-row select {width:100%}
+  .app .legend-note {display:none}
+}
+
+/* Dialog surfaces and keyboard navigation */
+.app :is(.modal-backdrop,.palette-backdrop) {background:#10121740;backdrop-filter:blur(3px)}
+.app :is(.modal,.palette) {background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.app .modal {max-height:calc(100vh - 52px)}
+.app .modal-head,.app .modal-foot {flex:none}
+.app .modal-head {padding:20px 22px 16px}
+.app .modal-head h2 {font-size:18px;letter-spacing:0}
+.app .modal-body {min-height:0;padding:18px 22px}
+.app .modal-head p,.app :is(.dialog-hint,.modal .hint,.project-library-hint,.ai-foot-note,.ai-legal,.file-facts,.about-foot,.project-library-date,.project-library-path,.ai-slider,.ai-preview-item small,.ai-plan-head p,.shortcut-key) {font-size:11.5px;line-height:1.5;color:var(--muted)}
+.app .modal-foot {padding:14px 22px}
+.app .modal-foot button {font-size:13px;height:32px;border-radius:8px;padding:0 16px;flex:none;width:auto}
+.app .modal h3 {font-size:13px;color:var(--text)}
+.app .modal .dialog-error,.app .ai-error {color:var(--danger);font-size:12px}
+.app .palette {width:610px;max-height:75vh}
+.app .palette-search input {font-size:18px}
+.app .palette-item {border-radius:8px;min-height:36px;font-size:13px}
+.app .palette-group,.app .palette-hint {font-size:11px}
+.app .project-library-grid {gap:12px}
+.app .project-library-grid.as-list {grid-template-columns:1fr}
+.as-list .project-library-card {display:flex;align-items:center}
+.as-list .project-library-actions {flex:none;border-top:none}
+.app .project-library-preview {background:var(--panel-2);color:var(--text);border:0}
+.app .project-library-toolbar {flex-wrap:wrap}
+.app .preset-card {text-align:left;gap:6px}
+.app .preset-card em {font-size:11.5px;line-height:1.45}
+.app .preset-kind,.app .preset-count {font-size:11px;color:var(--accent)}
+.app .modal:has(.ai-dialog) {width:min(1060px,94vw)}
+.app .modal-body:has(.ai-dialog) {overflow:hidden;display:flex;flex-direction:column}
+.app .ai-dialog {grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);min-height:0;height:min(640px,calc(100vh - 236px));gap:14px}
+.ai-parameters {display:flex;flex-direction:column;gap:12px;min-height:0;overflow:auto;padding:2px 5px 10px 2px}
+.app .ai-mode-tabs {grid-column:1/-1}
+.app .ai-plan-panel {overflow:auto;min-height:0}
+.ai-empty-preview {display:flex;flex-direction:column;justify-content:center;text-align:center;padding:36px;background:var(--surface);border:1px solid var(--line-soft);border-radius:10px}
+.ai-empty-preview p {color:var(--muted);font-size:12px;line-height:1.65}
+.app .ai-fields {grid-template-columns:1fr 1fr}
+.app .ai-fields label:first-child {grid-column:1/-1}
+.app .ai-preview-grid {grid-template-columns:repeat(auto-fit,minmax(132px,1fr))}
+.app .ai-example-grid {grid-template-columns:repeat(auto-fit,minmax(64px,1fr))}
+.app .ai-sliders {grid-template-columns:1fr}
+.app .ai-slider {grid-template-columns:70px 1fr 50px}
+.compare-glyphs {display:flex;gap:8px}
+.compare-glyphs figure {margin:0;text-align:center;font-size:11px;color:var(--muted)}
+.app .ai-preview-item {background:var(--bg);padding:8px}
+.app .ai-preview-item small {overflow-wrap:anywhere}
+.app :is(.ai-provider-row,.ai-actions,.ai-target-line,.ai-example-actions,.ai-panel-head,.ai-scope-row) {flex-wrap:wrap}
+@media(prefers-reduced-motion:reduce) {
+  .app *,.app *::before,.app *::after {transition:none!important;animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
+}
+
+/* Maintain contrast on both light and dark control surfaces. */
+html[data-theme] .app .ai-text-btn {color:var(--accent);background:transparent;border:1px solid var(--line)}
+html[data-theme] .app .ai-text-btn:hover {background:var(--accent-soft)}
+html[data-theme] .app :is(.preview-chip,.chip,.glyph-row,.view-tab,.pill-btn,.rail-btn,.icon-btn).active {color:var(--accent)}
+html[data-theme] .app .tool-rail .rail-btn.active {background:var(--action);color:#fff}
+html[data-theme] .app :is(.primary-btn,.primary-mini,.export-action) {background:#007b6e;color:#fff}
+html[data-theme] .app .field .mini-slider {height:16px;background:transparent;padding:0;border:0}
+.app .field .inline-range {min-width:0}
+.app .field>span:first-child {white-space:nowrap}
+.app .field .toggle {min-width:0}
+.app .modal-head p {max-width:760px}
+.app .ai-dialog :is(.ai-mode-tabs button,.ai-link,.ai-key-link,.ai-provider,.ai-actions button,.ai-fields label,.ai-remember,.ai-scope-row button,.ai-slider) {font-size:12px}
+.app .ai-dialog :is(.ai-mode-tabs button span,.ai-key-link,.ai-actions .hint,.ai-remember .hint) {font-size:11px}
+.app .glyph-card-art {min-height:68px}
+.app .kern-pair-canvas {flex:none}
+@container(max-width:670px) {
+  .app .pair-preview {padding-right:0;border-right:none}
+}
+html[data-theme] .path-rail .rail-btn.active {background:var(--accent-soft)}
+.app .align-btn {font-size:11px}
+.app .tool-options:focus-within {scrollbar-width:thin}
+.app .modal-body .ai-slider input[type=range] {min-width:0}
+html[data-theme] .app .rhythm-value.good {color:var(--accent)}
+html[data-theme] .app .rhythm-value.warn {color:var(--warn)}
+html[data-theme] .app .rhythm-value.bad {color:var(--danger)}
+html[data-theme] .app .glyph-card.active {border-color:var(--action);box-shadow:inset 0 0 0 1px var(--action)}
+html[data-theme] .app .field .mini-slider {background:linear-gradient(var(--muted),var(--muted)) center/100% 2px no-repeat}
+html[data-theme] .app .mini-slider::-webkit-slider-thumb {background:var(--action);width:11px;height:11px}
+html[data-theme] .app .preview-chip.active {color:var(--accent);background:var(--accent-soft)}
+html[data-theme] .app .toolbar .icon-btn.active {color:var(--accent);background:var(--accent-soft)}
+html[data-theme] .app .ai-auto-preview.active {color:var(--accent);background:var(--accent-soft)}
+html[data-theme] .app :is(.opt-tool-name,.opt-tool-name kbd,.opt-label,.opt-value,.chip span,.ai-auto-preview,.rail-popover-head,.glyph-card-uni,.preview-controls .mini-slider+button) {font-size:11px}
