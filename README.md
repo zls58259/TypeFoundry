@@ -4,6 +4,14 @@
 
 An open-source font editor for macOS with live TrueType previews, CJK character sets and multi-master interpolation.
 
+## [⬇ 免费下载 macOS 版（Apple Silicon）](https://github.com/zls58259/TypeFoundry/releases/download/v0.14.0/TypeFoundry-0.14.0-mac-arm64.zip)
+
+**0.14.0 预览版 · ZIP · 约 118 MiB**　[发布说明](https://github.com/zls58259/TypeFoundry/releases/tag/v0.14.0) · [SHA-256 校验文件](https://github.com/zls58259/TypeFoundry/releases/download/v0.14.0/TypeFoundry-0.14.0-mac-arm64.zip.sha256)
+
+适用于搭载 Apple 芯片的 Mac，建议使用 macOS 14 或更高版本。解压后将 `Type Foundry.app` 拖入「应用程序」文件夹，双击即可启动。无需安装 Node.js。
+
+此预览版使用本地临时签名，尚未经过 Apple 公证。若 macOS 提示无法验证开发者，请先核对来源和文件完整性，并参阅 [Apple 的安全说明](https://support.apple.com/zh-cn/102445)。
+
 [从源码运行](#快速开始) · [快捷键](docs/SHORTCUTS.md) · [测试](docs/TESTING.md) · [MIT 许可证](LICENSE) · [反馈问题](https://github.com/zls58259/TypeFoundry/issues)
 
 ![Type Foundry 编辑器](docs/images/editor-dark.png)
@@ -111,7 +119,7 @@ npm start
 
 首次启动会载入示例字体。按 `⌘S` 保存自己的项目副本。0.14.0 预览版使用独立目录 `~/Library/Application Support/Type Foundry Preview 0.14`，不会自动迁移旧版数据。打开旧项目时，建议先另存副本。
 
-仓库提供源码。使用 `npm run dev` 启动开发版，或按下节说明在本机生成应用。打包脚本使用本地临时签名，未进行 Apple 公证。
+使用 `npm run dev` 启动开发版，或按下节说明在本机生成应用。
 
 ### 打包
 
