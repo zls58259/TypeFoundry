@@ -896,8 +896,8 @@ export function AiBatchDialog({
               {preview.slice(0, 12).map((item) => (
                 <div className="ai-preview-item" key={item.glyph.name}>
                   <div className="compare-glyphs">
-                    <figure><ContourThumb contours={beforeContours.get(item.glyph.name) ?? []} size={52} color={theme==="light"?"#62656b":"#b5b8bf"}/><figcaption>当前</figcaption></figure>
-                    <figure><ContourThumb contours={item.contours} size={52} color={theme==="light"?"#1d1d1f":"#f5f5f7"}/><figcaption>方案</figcaption></figure>
+                    <figure><ContourThumb contours={beforeContours.get(item.glyph.name) ?? []} size={88} color={theme==="light"?"#62656b":"#b5b8bf"}/><figcaption>当前</figcaption></figure>
+                    <figure><ContourThumb contours={item.contours} size={88} color={theme==="light"?"#1d1d1f":"#f5f5f7"}/><figcaption>方案</figcaption></figure>
                   </div>
                   <span>{displayGlyphName(item.glyph)}</span>
                   <small>{item.sourceLabel}</small>
@@ -912,7 +912,7 @@ export function AiBatchDialog({
                 : " AI 只接收字符列表与风格描述，不上传轮廓。"}
             </div>
           </section>
-        ) : <section className="ai-empty-preview"><strong>字形对比</strong><p>选择目标字形并生成方案后，在这里比较当前轮廓与新方案。</p></section>}
+        ) : <section className="ai-empty-preview"><div aria-hidden="true" className="ai-illustration">A<span>A</span></div><strong>字形对比</strong><p>选择目标字形并生成方案后，在这里比较当前轮廓与新方案。</p></section>}
       </div>
     </Modal>
   );

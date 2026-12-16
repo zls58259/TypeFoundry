@@ -1,3 +1,4 @@
+import {ink} from "../theme.ts";
 import { libraryIndex } from "../libraryIndex.ts";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import type { Glyph } from "../../shared/types.ts";
@@ -53,7 +54,7 @@ const GlyphRow = React.memo(function GlyphRow({
   const display = displayGlyphName(glyph);
   const unicode = glyph.unicodes[0];
   return (
-    <div style={{position:"absolute", top, left:0, right:0, height:46}}>
+    <div style={{position:"absolute", top, left:0, right:0, height:52}}>
       <button
         className={`glyph-row ${active ? "active" : ""} ${drawn ? "" : "undrawn"}`}
         onClick={() => store.setCurrentGlyph(glyph.name)}
@@ -64,11 +65,11 @@ const GlyphRow = React.memo(function GlyphRow({
             <GlyphThumb
               glyph={glyph}
               masterId={masterId}
-              size={32}
-              color={active ? (theme === "light" ? "#0d9488" : "#5eead4") : theme === "light" ? "#26333f" : "#dfe9f2"}
+              size={40}
+              color={active ? (theme === "light" ? ink.light.accent : ink.dark.accent) : theme === "light" ? "#26333f" : "#dfe9f2"}
             />
           ) : (
-            <span className="glyph-thumb-text" style={{ color: active ? "#0d9488" : theme === "light" ? "#8b98a5" : "#67717d" }}>
+            <span className="glyph-thumb-text" style={{ color: active ? ink.light.accent : theme === "light" ? "#8b98a5" : "#67717d" }}>
               {display.length > 2 ? "空" : display}
             </span>
           )}
@@ -115,7 +116,7 @@ export function Sidebar({ onNewLibrary }: { onNewLibrary: () => void }) {
       }),
     [glyphs, filter, search, undrawnOnly, masterId, editFilter],
   );
-  const rowHeight = 46;
+  const rowHeight = 52;
   const overscan = 8;
   const start = Math.max(0, Math.floor(scrollTop / rowHeight) - overscan);
   const end = Math.min(searched.length, Math.ceil((scrollTop + viewportHeight) / rowHeight) + overscan);
@@ -143,9 +144,8 @@ export function Sidebar({ onNewLibrary }: { onNewLibrary: () => void }) {
     const index = searched.findIndex((glyph) => glyph.name === currentGlyph);
     if (index < 0) return;
     const top = index * rowHeight;
-    if (top < element.scrollTop) element.scrollTop = top;
-    else if (top + rowHeight > element.scrollTop + element.clientHeight) {
-      element.scrollTop = top + rowHeight - element.clientHeight;
+    if (top < element.scrollTop || top + rowHeight > element.scrollTop + element.clientHeight) {
+      element.scrollTop = Math.max(0,top-Math.floor(element.clientHeight/rowHeight/2)*rowHeight);
     }
   }, [currentGlyph]);
 
@@ -169,10 +169,20 @@ export function Sidebar({ onNewLibrary }: { onNewLibrary: () => void }) {
           )}
         </div>
       </div>
-      <div className="chips">
+      <div className="glyph-filters">
+        <button popoverTarget="glyph-filter" aria-label="筛选字形">
+          {CATEGORY_CHIPS.find(c=>c.value===filter)?.label ?? "全部"}
+          {editFilter!=="all" && (editFilter==="edited"?" · 已编辑":" · 未编辑")}
+          {undrawnOnly && " · 未绘制"} <Icon name="chevron" size={12}/>
+        </button>
+        <span>{searched.length} / {glyphs.length}</span>
+      </div>
+      <div className="chips" id="glyph-filter" popover="auto" onClick={e=>{
+        if ((e.target as Element).closest("button") && e.currentTarget.matches(":popover-open")) e.currentTarget.hidePopover();
+      }}>
         {CATEGORY_CHIPS.filter((chip) => chip.value !== "Han" || (counts.get("Han") ?? 0) > 0).map((chip) => (
           <button
-            key={chip.value}
+            key={chip.value} aria-pressed={filter===chip.value}
             className={`chip ${filter === chip.value ? "active" : ""}`}
             onClick={() => store.setGlyphFilter(chip.value as typeof filter)}
           >
@@ -181,21 +191,21 @@ export function Sidebar({ onNewLibrary }: { onNewLibrary: () => void }) {
           </button>
         ))}
         <button
-          className={`chip edited-chip ${editFilter === "edited" ? "active" : ""}`}
+          aria-pressed={editFilter==="edited"} className={`chip edited-chip ${editFilter === "edited" ? "active" : ""}`}
           onClick={() => store.setEditFilter(editFilter === "edited" ? "all" : "edited")}
           title="只显示用户编辑过的字形"
         >
           已编辑 <span>{editedCount}</span>
         </button>
         <button
-          className={`chip unedited-chip ${editFilter === "unedited" ? "active" : ""}`}
+          aria-pressed={editFilter==="unedited"} className={`chip unedited-chip ${editFilter === "unedited" ? "active" : ""}`}
           onClick={() => store.setEditFilter(editFilter === "unedited" ? "all" : "unedited")}
           title="只显示尚未编辑过的字形"
         >
           未编辑 <span>{uneditedCount}</span>
         </button>
         <button
-          className={`chip undrawn-chip ${undrawnOnly ? "active" : ""}`}
+          aria-pressed={undrawnOnly} className={`chip undrawn-chip ${undrawnOnly ? "active" : ""}`}
           onClick={() => store.setUndrawnOnly(!undrawnOnly)}
           title="只显示尚未绘制轮廓的字形"
         >
@@ -217,7 +227,7 @@ export function Sidebar({ onNewLibrary }: { onNewLibrary: () => void }) {
       ) : null}
       <div className="side-section">
         <div className="side-section-title">
-          字形 <span className="count">{searched.length}</span>
+          字形
           <button className="mini-btn" title="新建字形 (⇧⌘N)" onClick={() => store.addGlyph()}>
             <Icon name="plus" size={12} />
           </button>

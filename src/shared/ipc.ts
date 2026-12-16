@@ -13,7 +13,10 @@ export type SaveRequest = {
 
 export type SaveResult = { path: string; modifiedAt: number };
 
-export type RecentEntry = { path: string; name: string; modifiedAt: number };
+export type RecentEntry = {
+  path: string; name: string; modifiedAt: number;
+  specimen?: string; familyName?: string; glyphCount?: number; masterCount?: number;
+};
 
 export type ProjectLibraryEntry = {
   specimen?: string;

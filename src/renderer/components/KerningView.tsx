@@ -1,3 +1,4 @@
+import {ink} from "../theme.ts";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { displayGlyphName, unicodeLabel } from "../../core/model.ts";
 import { useStore } from "../hooks.ts";
@@ -18,10 +19,11 @@ export function KerningView() {
   const [onlyCurrent, setOnlyCurrent] = useState(false);
   const sliderEditing = useRef(false);
 
-  const glyphs = useMemo(
-    () => project.glyphOrder.map((name) => project.glyphs[name]).filter(Boolean),
-    [project],
-  );
+  // Changing a pair preserves the glyph map. Keep large option lists stable during drag.
+  const choices = useMemo(()=>project.glyphOrder.map(name=>{
+    const glyph=project.glyphs[name];
+    return glyph && <option key={name} value={name}>{displayGlyphName(glyph)} — {name}</option>;
+  }),[project.glyphOrder,project.glyphs]);
   const pairs = useMemo(
     () =>
       project.kerning
@@ -107,6 +109,7 @@ export function KerningView() {
               aria-label="字偶间距滑块"
               onPointerDown={beginSlider}
               onPointerUp={endSlider}
+              onPointerCancel={endSlider}
               onFocus={beginSlider}
               onBlur={endSlider}
               onChange={(event) => {
@@ -137,33 +140,25 @@ export function KerningView() {
           <div className="pair-pick-row">
             <span>左</span>
             <select value={left} onChange={(event) => setLeft(event.target.value)}>
-              {glyphs.map((glyph) => (
-                <option key={glyph.name} value={glyph.name}>
-                  {displayGlyphName(glyph)} — {glyph.name}
-                </option>
-              ))}
+              {choices}
             </select>
             <GlyphThumb
               glyph={project.glyphs[left]}
               masterId={masterId}
               size={34}
-              color={theme === "light" ? "#0d9488" : "#5eead4"}
+              color={theme === "light" ? ink.light.accent : ink.dark.accent}
             />
           </div>
           <div className="pair-pick-row">
             <span>右</span>
             <select value={right} onChange={(event) => setRight(event.target.value)}>
-              {glyphs.map((glyph) => (
-                <option key={glyph.name} value={glyph.name}>
-                  {displayGlyphName(glyph)} — {glyph.name}
-                </option>
-              ))}
+              {choices}
             </select>
             <GlyphThumb
               glyph={project.glyphs[right]}
               masterId={masterId}
               size={34}
-              color={theme === "light" ? "#0d9488" : "#5eead4"}
+              color={theme === "light" ? ink.light.accent : ink.dark.accent}
             />
           </div>
           <button className="primary-btn" onClick={() => store.addKerningPair(left, right)}>

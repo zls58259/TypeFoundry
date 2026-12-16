@@ -1,3 +1,4 @@
+import {ContextTools} from "./EditorWorkspace.tsx";
 import { libraryIndex } from "../libraryIndex.ts";
 import React, { useMemo, useState } from "react";
 import type { Glyph } from "../../shared/types.ts";
@@ -41,6 +42,11 @@ export function Inspector({ onPickComponent }: { onPickComponent: () => void }) 
   const glyphName = useStore((s) => s.ui.currentGlyph);
   const masterId = useStore((s) => s.ui.currentMasterId);
   const selection = useStore((s) => s.ui.selection);
+  const hasTarget=!!(selection.nodes.length || selection.contourIds.length || selection.anchors.length);
+  const body=React.useRef<HTMLDivElement>(null);
+  React.useLayoutEffect(()=>{
+    if(hasTarget && body.current && !body.current.contains(document.activeElement)) body.current.scrollTop=0;
+  },[hasTarget]);
   const location = useStore((s) => s.ui.location);
   const compile = useStore((s) => s.ui.compile);
   const showFontBox = useStore((s) => s.ui.showFontBox);
@@ -55,10 +61,11 @@ export function Inspector({ onPickComponent }: { onPickComponent: () => void }) 
     () => (glyph ? glyphContentBounds(project, glyph, masterId) : null),
     [project, glyph, masterId],
   );
-  const report = useMemo(() => tab === "masters" ? compatibilityReport(project) : null, [project, tab]);
+  const settled = useStore(()=>store.settledProject);
+  const report = useMemo(() => tab === "masters" ? compatibilityReport(settled) : null, [settled, tab]);
   const glyphs = useMemo(
-    () => tab !== "kerning" ? [] : project.glyphOrder.map((name) => project.glyphs[name]).filter((item): item is Glyph => Boolean(item)),
-    [project, tab],
+    () => tab !== "kerning" ? [] : settled.glyphOrder.map((name) => settled.glyphs[name]).filter((item): item is Glyph => Boolean(item)),
+    [settled, tab],
   );
   return (
     <aside className="inspector">
@@ -81,7 +88,8 @@ export function Inspector({ onPickComponent }: { onPickComponent: () => void }) 
           </button>
         ))}
       </div>
-      <div className="insp-body">
+      <div className="insp-body" ref={body}>
+        <ContextTools/>
         {!glyph ? (
           <div className="empty-note">选择一个字形开始编辑</div>
         ) : tab === "glyph" ? (

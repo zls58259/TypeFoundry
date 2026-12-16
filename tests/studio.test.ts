@@ -8,7 +8,7 @@ import { createLibraryProject } from "../src/core/library.ts";
 
 test("workspace defaults and safe resize limits",()=>{
   assert.deepEqual(readPreferences().layout,defaults);
-  assert.equal(constrain("left",NaN),232);
+  assert.equal(constrain("left",NaN),220);
   assert.equal(constrain("right",900),380);
   assert.equal(constrain("bottom",-12),112);
 });

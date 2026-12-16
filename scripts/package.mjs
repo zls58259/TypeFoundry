@@ -39,7 +39,7 @@ const args = [
   "--overwrite",
   "--prune=true",
   `--extend-info=${path.join(root, "assets", "Info.extend.plist")}`,
-  "--app-bundle-id=com.typefoundry.app.preview014",
+  "--app-bundle-id=com.typefoundry.app.preview015",
   `--app-version=${version}`,
   "--app-copyright=Type Foundry contributors",
   `--icon=${iconPath}`,

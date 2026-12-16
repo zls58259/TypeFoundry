@@ -1,3 +1,4 @@
+import {ink} from "../theme.ts";
 import React, { useEffect, useRef } from "react";
 import type { Project } from "../../shared/types.ts";
 import { contourBounds, contourSegments, unionBounds } from "../../core/geometry.ts";
@@ -5,7 +6,7 @@ import { resolvedContours } from "../canvas/render.ts";
 import { kerningPreviewLayout } from "../kerningLayout.ts";
 
 
-const H = 210;
+const H = 240;
 
 function trace(ctx: CanvasRenderingContext2D, contours: ReturnType<typeof resolvedContours>["own"]): void {
   for (const contour of contours) {
@@ -54,10 +55,10 @@ export function KerningPairPreview({
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
 
-    const ink = theme === "light" ? "#1c2a36" : "#e7eef6";
+    const foreground = theme === "light" ? "#1c2a36" : "#e7eef6";
     const guide = theme === "light" ? "#c3d2df" : "#344352";
     const soft = theme === "light" ? "#566370" : "#8194a6";
-    const accent = theme === "light" ? "#006f65" : "#5eead4";
+    const accent = ink[theme].accent;
     const warn = theme === "light" ? "#b45309" : "#f5b455";
     const leftGlyph = project.glyphs[left];
     const rightGlyph = project.glyphs[right];
@@ -86,7 +87,7 @@ export function KerningPairPreview({
     }
     ctx.globalAlpha = 1;
 
-    ctx.fillStyle = ink;
+    ctx.fillStyle = foreground;
     // Match the editor: overlapping strokes add ink, reversed counters subtract it.
     // Keep glyphs separate so negative kerning cannot cancel one glyph against the other.
     for (const [origin, contours] of [[layout.leftX, leftContours], [layout.rightX, rightContours]] as const) {

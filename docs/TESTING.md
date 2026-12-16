@@ -8,6 +8,10 @@ npm run build
 npm test          # 核心单元测试（Node 直接执行 TS）
 npm run typecheck # tsc --noEmit
 npm run e2e       # Electron 端到端 + 截图 + fontTools 校验
+node scripts/home-check.mjs        # 首页、导航、备份、缓存和隔离目录
+node scripts/ui-check.mjs          # 布局、专注、面板、预览及键盘
+node scripts/check-kerning-fill.mjs # 字偶叠印与字腔
+node scripts/perf.mjs dist          # 三种字库的拖动、预览与自动保存
 npm run ct-validate -- <font.ttf>   # CoreText 独立校验
 ```
 
@@ -129,3 +133,10 @@ e2e 使用隔离的 `GF_USER_DATA`，通过 `GF_IMPORT_PATH` / `GF_EXPORT_PATH` 
 - 项目库只做文件引用；文件移动/重命名后需要重新添加；未自动生成项目缩略图。
 - 中文字库默认只带约 28 个示例字/标点轮廓；完整轮廓模式的项目体积/自动保存延迟未做压力基准。
 - 未做 Apple 公证；Gatekeeper 首次打开可能需要右键。
+
+
+## 0.15 本地回归
+
+使用 `GF_TEST_PYTHON` 可指定安装了 fontTools 的 Python。应用打包后，可以把 .app 路径作为 `scripts/smoke-app.mjs`、`scripts/home-check.mjs` 和 `scripts/check-kerning-fill.mjs` 的参数。测试在临时用户目录中执行。隐藏窗口的键盘测试通过 Chromium 模拟焦点，发送 Tab 并检查焦点轮廓。AI 回归使用本地测试响应。
+
+用 `node scripts/review-shots.mjs <0.14 的 dist 路径>` 在同一台 Mac 测量新旧画布尺寸。用 `node scripts/perf.mjs <dist 路径>` 运行单次拖动基准，统计 100 次合成指针移动对应的动画帧间隔。预览耗时取放开指针后编译哈希变化的时间。maxGap 取自动保存预计触发时间前 200 毫秒至其后 4500 毫秒间的最长帧间隔，包含系统调度。自动化结果受刷新率、负载和缓存影响。

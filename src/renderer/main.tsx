@@ -1,9 +1,11 @@
+import {installTheme} from "./theme.ts";
 import React from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./App.tsx";
 import "./styles/app.css";
 import "./styles/components.css";
 import "./styles/studio.css";
+import "./styles/home.css";
 
 import type { TypeFoundryApi } from "../shared/ipc.ts";
 
@@ -13,6 +15,7 @@ declare global {
   }
 }
 
+installTheme();
 const root = createRoot(document.getElementById("root")!);
 root.render(
   <React.StrictMode>

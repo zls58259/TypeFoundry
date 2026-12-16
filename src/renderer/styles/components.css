@@ -909,44 +909,7 @@ input.mono,
   box-shadow: 0 0 8px var(--danger);
 }
 
-/* ---------- recovery ---------- */
-
-.recovery-banner {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  padding: 8px 14px;
-  background: rgba(56, 189, 248, 0.08);
-  border-bottom: 1px solid rgba(56, 189, 248, 0.16);
-  color: #c7e8f8;
-  font-size: 11px;
-}
-
-.recovery-banner > span {
-  flex: 1;
-  min-width: 0;
-}
-
-.recovery-actions {
-  margin-left: auto;
-  flex: 0 0 auto;
-  display: flex;
-  gap: 7px;
-}
-
-.recovery-actions .ghost-btn,
-.recovery-actions .primary-btn {
-  width: auto;
-  flex: 0 0 auto;
-  white-space: nowrap;
-}
-
-.recovery-banner .ghost-btn.small {
-  color: var(--muted);
-  background: transparent;
-}
-
-/* ---------- modals ---------- */
+/* ---------- dialogs ---------- */
 
 .modal-backdrop,
 .palette-backdrop {
@@ -1553,19 +1516,7 @@ input.mono,
   align-items: center;
   justify-content: center;
   gap: 9px;
-  background: radial-gradient(80% 70% at 50% 30%, #162028 0%, #0b0e12 65%);
-}
-
-.boot-logo {
-  width: 76px;
-  height: 76px;
-  border-radius: 20px;
-  display: grid;
-  place-items: center;
-  color: #06221e;
-  background: linear-gradient(145deg, #7ff7e2, #38bdf8);
-  box-shadow: 0 18px 50px rgba(56, 189, 248, 0.2);
-  margin-bottom: 8px;
+  background:var(--home,var(--paper));
 }
 
 .boot-screen h1 {
@@ -1609,66 +1560,6 @@ input.mono,
 
 /* ---------- light theme ---------- */
 
-html[data-theme="light"] {
-  --bg: #f4f6f9;
-  --bg-deep: #eef1f5;
-  --panel: #ffffff;
-  --panel-2: #f8fafc;
-  --panel-3: #edf1f6;
-  --line: #d8e1e9;
-  --line-soft: #e7ecf2;
-  --text: #18222d;
-  --text-2: #3e4c5a;
-  --muted: #697887;
-  --dim: #94a1ae;
-  --accent: #0d9488;
-  --accent-soft: rgba(13, 148, 136, 0.1);
-  --blue: #0284c7;
-  --blue-soft: rgba(2, 132, 199, 0.08);
-  --warn: #b45309;
-  --danger: #dc2626;
-  --shadow: 0 18px 50px rgba(25, 42, 58, 0.16);
-  color-scheme: light;
-}
-
-html[data-theme="light"] body {
-  background: var(--bg);
-}
-
-html[data-theme="light"] .app {
-  background: radial-gradient(110% 90% at 70% -10%, #ffffff 0%, #f3f6f9 48%, #edf1f5 100%);
-}
-
-html[data-theme="light"] .titlebar {
-  background: rgba(255, 255, 255, 0.82);
-  border-bottom-color: var(--line-soft);
-}
-
-html[data-theme="light"] .compile-pill.is-live {
-  color: #0f766e;
-  background: rgba(13, 148, 136, 0.1);
-  border-color: rgba(13, 148, 136, 0.25);
-}
-
-html[data-theme="light"] .compile-pill.is-live .compile-dot {
-  background: #0d9488;
-  box-shadow: 0 0 7px rgba(13, 148, 136, 0.6);
-}
-
-html[data-theme="light"] .compile-pill.is-live .compile-ms {
-  color: #0f766e;
-  opacity: 0.8;
-}
-
-html[data-theme="light"] .brand-mark {
-  color: #ffffff;
-  background: linear-gradient(145deg, #14b8a6, #0ea5e9);
-}
-
-html[data-theme="light"] .toolbar {
-  background: rgba(248, 250, 252, 0.86);
-}
-
 html[data-theme="light"] .tool-group {
   background: rgba(15, 35, 50, 0.04);
 }
@@ -1687,42 +1578,6 @@ html[data-theme="light"] .pill-btn {
 
 html[data-theme="light"] .slider {
   background: linear-gradient(90deg, var(--accent) 0%, #dce5ec 0%);
-}
-
-html[data-theme="light"] .sidebar,
-html[data-theme="light"] .inspector {
-  background: linear-gradient(180deg, #fbfcfe, #f5f8fa);
-}
-
-html[data-theme="light"] .searchbox,
-html[data-theme="light"] .preview-input,
-html[data-theme="light"] .field input,
-html[data-theme="light"] .field select {
-  background: #ffffff;
-  border-color: var(--line-soft);
-}
-
-html[data-theme="light"] .field input:focus,
-html[data-theme="light"] .field select:focus {
-  border-color: rgba(13, 148, 136, 0.5);
-}
-
-html[data-theme="light"] .glyph-row:hover {
-  background: rgba(15, 40, 55, 0.035);
-}
-
-html[data-theme="light"] .glyph-row.active {
-  background: linear-gradient(90deg, rgba(13, 148, 136, 0.12), rgba(13, 148, 136, 0.02));
-  box-shadow: 0 0 0 1px rgba(13, 148, 136, 0.16) inset;
-}
-
-html[data-theme="light"] .glyph-thumb {
-  background: #ffffff;
-  border-color: var(--line-soft);
-}
-
-html[data-theme="light"] .canvas-wrap {
-  background: #f8fafc;
 }
 
 html[data-theme="light"] .canvas-hud .hud-chip,
@@ -1758,11 +1613,6 @@ html[data-theme="light"] .action-row button:hover {
   background: #f2f7f8;
 }
 
-html[data-theme="light"] .kerning-hero {
-  background: linear-gradient(160deg, #ffffff, #f5f8fa);
-  border-color: var(--line-soft);
-}
-
 html[data-theme="light"] .pair-sample {
   color: var(--text);
 }
@@ -1775,40 +1625,8 @@ html[data-theme="light"] .kern-table-row:hover {
   background: rgba(15, 40, 55, 0.025);
 }
 
-html[data-theme="light"] .overview {
-  background: #f6f8fb;
-}
-
-html[data-theme="light"] .glyph-card {
-  background: linear-gradient(170deg, #ffffff, #f8fafc);
-  border-color: var(--line-soft);
-}
-
-html[data-theme="light"] .glyph-card:hover {
-  background: #ffffff;
-  border-color: var(--line);
-}
-
-html[data-theme="light"] .glyph-card.active {
-  border-color: rgba(13, 148, 136, 0.45);
-  box-shadow: 0 0 0 1px rgba(13, 148, 136, 0.16) inset, 0 10px 24px rgba(25, 44, 58, 0.08);
-}
-
 html[data-theme="light"] .glyph-card.add-card {
   background: rgba(255, 255, 255, 0.55);
-}
-
-html[data-theme="light"] .previewbar {
-  background: linear-gradient(180deg, #ffffff, #f4f7fa);
-  border-top-color: var(--line);
-}
-
-html[data-theme="light"] .preview-head {
-  border-bottom-color: var(--line-soft);
-}
-
-html[data-theme="light"] .preview-stage.dark {
-  background: radial-gradient(120% 120% at 70% 0%, #151b22 0%, #0b0e12 70%);
 }
 
 html[data-theme="light"] .preview-chip {
@@ -1819,29 +1637,9 @@ html[data-theme="light"] .preview-chip.active {
   color: var(--accent);
 }
 
-html[data-theme="light"] .statusbar {
-  background: #ffffff;
-  border-top-color: var(--line-soft);
-  color: var(--dim);
-}
-
-html[data-theme="light"] .modal {
-  background: linear-gradient(180deg, #ffffff, #f7fafc);
-  border-color: var(--line);
-}
-
 html[data-theme="light"] .modal-head,
 html[data-theme="light"] .modal-foot {
   border-color: var(--line-soft);
-}
-
-html[data-theme="light"] .modal-foot {
-  background: #f7fafc;
-}
-
-html[data-theme="light"] .palette {
-  background: linear-gradient(180deg, #ffffff, #f6f9fb);
-  border-color: var(--line);
 }
 
 html[data-theme="light"] .palette-search {
@@ -1872,15 +1670,7 @@ html[data-theme="light"] .export-preview {
   background: #10161c;
 }
 
-html[data-theme="light"] .recovery-banner {
-  background: rgba(2, 132, 199, 0.07);
-  border-bottom-color: rgba(2, 132, 199, 0.14);
-  color: #0b5674;
-}
 
-html[data-theme="light"] .boot-screen {
-  background: radial-gradient(80% 70% at 50% 30%, #ffffff 0%, #eef3f7 65%);
-}
 
 html[data-theme="light"] .empty-overlay {
   background: rgba(244, 247, 250, 0.72);

@@ -149,6 +149,7 @@ export function LibraryDialog({
                   type="button"
                 >
                   <span className="preset-kind">{KIND_LABEL[item.kind]}</span>
+                  <span className="preset-specimen" aria-hidden="true">{({"english-basic":"Aa 09","english-extended":"Åé ß","chinese-gb2312":"铸 字","chinese-common":"永 心"} as Record<string,string>)[item.id] ?? "＋"}</span>
                   <strong>{item.label}</strong>
                   <em>{item.description}</em>
                   <span className="preset-count">{count ? `${count} 字符` : "由下方自定义"}</span>

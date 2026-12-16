@@ -1,3 +1,4 @@
+import {ink} from "../theme.ts";
 import type { Contour, Glyph, Layer, Project, Vec2 } from "../../shared/types.ts";
 import { cornerRadiusHandlePosition, effectiveContours, isRoundableCorner } from "../../core/cornerRounding.ts";
 import {
@@ -43,8 +44,8 @@ export type CanvasTheme = {
 };
 
 export const LIGHT_CANVAS: CanvasTheme = {
-  bg: "#ffffff",
-  grid: "#f5f6f7",
+  bg: ink.light.canvas,
+  grid: "#f6f6f5",
   gridMajor: "#ebedef",
   guide: "#c6d3de",
   guideText: "#62656b",
@@ -56,15 +57,15 @@ export const LIGHT_CANVAS: CanvasTheme = {
   referenceFill: "#2563eb",
   referenceStroke: "#1d4ed8",
   fill: "rgba(20, 40, 60, 0.045)",
-  stroke: "#1d1d1f",
+  stroke: "#121210",
   componentFill: "rgba(13, 148, 136, 0.05)",
   componentStroke: "rgba(13, 148, 136, 0.55)",
   node: "#465362",
-  nodeFill: "#ffffff",
+  nodeFill: ink.light.canvas,
   handle: "#57687c",
   handleLine: "rgba(100, 120, 140, 0.5)",
-  smooth: "#008577",
-  selected: "#008577",
+  smooth: ink.light.accent,
+  selected: ink.light.accent,
   anchor: "#b45309",
   advance: "#527288",
   sidebearing: "rgba(14, 116, 144, 0.05)",
@@ -75,9 +76,9 @@ export const LIGHT_CANVAS: CanvasTheme = {
 };
 
 export const DARK_CANVAS: CanvasTheme = {
-  bg: "#0c0f13",
-  grid: "#161b22",
-  gridMajor: "#1e252e",
+  bg: ink.dark.canvas,
+  grid: "#1f2021",
+  gridMajor: "#292a2c",
   guide: "#2a3a48",
   guideText: "#9caaba",
   baseline: "#3a4654",
@@ -96,7 +97,7 @@ export const DARK_CANVAS: CanvasTheme = {
   handle: "#88a0b1",
   handleLine: "rgba(110, 135, 160, 0.55)",
   smooth: "#6ee7d8",
-  selected: "#5eead4",
+  selected: ink.dark.accent,
   anchor: "#f5b455",
   advance: "#86adc0",
   sidebearing: "rgba(56, 189, 248, 0.05)",
@@ -212,7 +213,7 @@ function drawGrid(ctx: CanvasRenderingContext2D, state: RenderState, v: ViewTran
   const worldRight = (width - viewport.x) / viewport.scale;
   const worldTop = (0 - viewport.y) / -viewport.scale;
   const worldBottom = (height - viewport.y) / -viewport.scale;
-  const targetPx = 22;
+  const targetPx = 32;
   let step = 10;
   const raw = targetPx / viewport.scale;
   const pow = Math.pow(10, Math.floor(Math.log10(raw)));
@@ -443,7 +444,7 @@ function drawCornerRadiusHandles(ctx: CanvasRenderingContext2D, state: RenderSta
         state.hover.contourId === contour.id &&
         state.hover.index === index;
       ctx.save();
-      ctx.strokeStyle = hovered ? "#ffffff" : state.theme.selected;
+      ctx.strokeStyle = hovered ? ink.light.canvas : state.theme.selected;
       ctx.lineWidth = hovered ? 1.6 : 1;
       ctx.setLineDash([2, 3]);
       ctx.beginPath();

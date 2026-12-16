@@ -4,11 +4,13 @@
 
 An open-source font editor for macOS with live TrueType previews, CJK character sets and multi-master interpolation.
 
-## [⬇ 免费下载 macOS 版（Apple Silicon）](https://github.com/zls58259/TypeFoundry/releases/download/v0.14.0/TypeFoundry-0.14.0-mac-arm64.zip)
+## [免费下载 macOS 版（Apple Silicon）](https://github.com/zls58259/TypeFoundry/releases/download/v0.15.0/TypeFoundry-0.15.0-mac-arm64.zip)
 
-**0.14.0 预览版 · ZIP · 约 118 MiB**　[发布说明](https://github.com/zls58259/TypeFoundry/releases/tag/v0.14.0) · [SHA-256 校验文件](https://github.com/zls58259/TypeFoundry/releases/download/v0.14.0/TypeFoundry-0.14.0-mac-arm64.zip.sha256)
+**0.15.0 预览版 · 让字有节奏 · 约 117 MiB**　[发布说明](https://github.com/zls58259/TypeFoundry/releases/tag/v0.15.0) · [SHA-256 校验文件](https://github.com/zls58259/TypeFoundry/releases/download/v0.15.0/TypeFoundry-0.15.0-mac-arm64.zip.sha256) · [历史版本](https://github.com/zls58259/TypeFoundry/releases)
 
-适用于搭载 Apple 芯片的 Mac，建议使用 macOS 14 或更高版本。解压后将 `Type Foundry.app` 拖入「应用程序」文件夹，双击即可启动。无需安装 Node.js。
+适用于搭载 Apple 芯片的 Mac，建议使用 macOS 14 或更高版本。解压 `TypeFoundry-0.15.0-mac-arm64.zip` 后，在独立文件夹内打开 `Type Foundry.app`。如已安装其他版本，请保留两者各自的文件夹。
+
+![项目主页](docs/images/home.png)
 
 此预览版使用本地临时签名，尚未经过 Apple 公证。若 macOS 提示无法验证开发者，请先核对来源和文件完整性，并参阅 [Apple 的安全说明](https://support.apple.com/zh-cn/102445)。
 
@@ -16,9 +18,11 @@ An open-source font editor for macOS with live TrueType previews, CJK character 
 
 ![Type Foundry 编辑器](docs/images/editor-dark.png)
 
-## 0.14.0 预览版
+## 首页和工作区
 
-使用标题栏右侧的保存与导出按钮，工具栏右端的「⋯」可设置外观、导入字体、恢复默认布局或查看快捷键。拖动字形栏、属性栏和预览的边界调整大小，双击边界恢复默认大小。使用 ⇧⌘F 进入专注模式，再次按下恢复原布局。选中节点或路径后，编辑器顶端显示相应工具。
+单击项目可切换右侧矢量样张，双击或回车打开。点击编辑器顶部的 T 图标返回首页，再点「继续编辑」即可恢复选区、撤销历史和视图。首次体验可直接选择内置示例。要管理旧文件，请在「管理项目库」中添加本地项目。
+
+顶部选择正在编辑的主控，底部「预览字重」只影响插值。预览高度达到 168 px 时显示小字对照。用 `⌘P` 开关预览、`⇧⌘F` 进入或退出专注模式。拖动面板边缘可调整尺寸，双击恢复默认。右侧属性栏随选择显示节点、路径及布尔工具。顶部「⋯」可调整辅助线、外观与布局。
 
 运行 `npm ci` 和 `npm run build` 后可用 `npm start` 启动。仅生成本地签名应用可运行 `npm run package -- --app-only`。保留旧项目副本时请使用“另存为”。
 
@@ -53,7 +57,7 @@ An open-source font editor for macOS with live TrueType previews, CJK character 
 - **钢笔增强**：点击开放轮廓末端继续绘制；Shift 按 45° 约束；新节点自动吸附其他节点、锚点、度量线与字宽线；绘制中 `Delete` 删除最后一个节点。
 - **矢量锚点工具（A，参考 Figma / Sketch）**：单击路径选中；拖动线段弯曲曲线；拖动闭合路径内部移动整条路径；双击线段精准加点；拖节点/手柄；Shift 多选、空白处框选、整组拖动；双击锚点切换平滑/直角；方向键微调、`Delete` 删除节点或路径；`Esc` 退出。
 - **可调圆角**：选中尖角后可拖动角点上的圆角手柄，或按住 `⌥` 拖动角点；支持任意夹角和凹角，圆角随源角点继续可调；Inspector 可输入数值并应用到本路径全部角；自动限制在相邻边 45% 内。
-- **Illustrator 风格画布工具栏**：画布左侧是选择/锚点/钢笔/组件/标记锚点、矩形/椭圆/多边形/线条和四种布尔路径操作；顶部是随工具变化的参数栏；右侧是节点类型、圆角、对齐分布、反转、开闭、断开和删除等路径/锚点操作。AI 按钮直接显示为英文 `AI`。
+- **画布工具栏**位于画布左侧，提供选择、锚点、钢笔、组件、标记锚点以及形状工具。选择对象后，右侧属性栏提供相应操作。
 - **形状与布尔路径**：拖拽创建矩形、椭圆、多边形和可填充线条；合并、减去、交集、排除基于 Clipper，结果可继续编辑并可撤销。
 - **路径级编辑**：轮廓可单击选中、Shift 多选、整条移动/删除、开/闭、反转、断开；右侧路径操作区与选中高亮同步。
 - **标记锚点（M）**：点击放置 GPOS 标记锚点并拖动；自动吸附；标准名称预设（top / bottom / center / ogonek / caret / entry / exit…）；选择工具可多选并对齐/分布；名称唯一校验。
@@ -76,7 +80,7 @@ An open-source font editor for macOS with live TrueType previews, CJK character 
 |---|---|
 | ![编辑状态分类](docs/images/edited-filter.png) | ![AI 批量设计](docs/images/ai-batch.png) |
 
-| 工具栏悬停提示 | 从已设计字形学习 | 拖动角点生成圆角 | Illustrator 风格画布工具栏 | 实时字偶间距 |
+| 工具栏悬停提示 | 从已设计字形学习 | 拖动角点生成圆角 | 画布工具栏 | 实时字偶间距 |
 |---|---|---|---|---|
 | ![工具栏提示](docs/images/tooltips.png) | ![AI 学习已设计字形](docs/images/ai-learn.png) | ![圆角](docs/images/corner-radius.png) | ![画布工具栏](docs/images/editor-rails.png) | ![实时字偶间距](docs/images/kerning-live.png) |
 
@@ -105,7 +109,7 @@ npm run check:site
 
 ### 从源码运行
 
-推荐使用 Apple Silicon Mac、macOS 14 或更高版本、Node.js 24 和 npm 11。
+推荐使用 Apple Silicon Mac、macOS 14 或更高版本、Node.js 24 和 npm 11。已下载源码压缩包时，在解压后的项目根目录从 `npm ci` 开始执行。
 
 ```bash
 git clone https://github.com/zls58259/TypeFoundry.git
@@ -117,7 +121,7 @@ npm start
 
 初次安装需要联网下载依赖和 Electron。日常编辑、编译、预览和导出可离线使用。可选的在线 AI 功能需要自行配置服务，提供商可能收取费用。
 
-首次启动会载入示例字体。按 `⌘S` 保存自己的项目副本。0.14.0 预览版使用独立目录 `~/Library/Application Support/Type Foundry Preview 0.14`，不会自动迁移旧版数据。打开旧项目时，建议先另存副本。
+启动后进入项目主页。0.15.0 使用独立目录 `~/Library/Application Support/Type Foundry Preview 0.15`，不会自动迁移旧版数据。打开旧项目后如需保留原文件，请先按 `⇧⌘S` 另存副本。
 
 使用 `npm run dev` 启动开发版，或按下节说明在本机生成应用。
 
@@ -135,16 +139,16 @@ npm run package
 2. **编辑**：左侧选字形；`P` 钢笔点击加点，拖拽出弧线；点击开放轮廓末端可继续；点回起点闭合；`Enter` 结束。`V` 选择并拖节点，双击路径进入锚点编辑，拖动字宽线调整宽度。
 3. **矢量锚点**：`A` 单击路径选中；拖动线段弯曲曲线，拖动闭合路径内部移动整条路径；双击线段加点；拖节点/手柄；Shift 多选、空白框选；双击锚点切换平滑/直角；`Delete` 删除节点或路径；`Esc` 退出。标记锚点使用 `M`。
 4. **路径操作**：右侧轮廓列表单击选中路径、Shift 多选；可开/闭、反转、断开、删除。
-5. **画布辅助**：工具栏方框图标开关字体框线，虚影图标开关标准字参考；右侧「画布辅助」选择自动/Noto/Roboto，并调整参考透明度。
+5. **画布辅助**：顶部「⋯」可开关网格、字体框线和标准字参考。右侧「画布辅助」选择自动/Noto/Roboto，并调整参考透明度。
 6. **编辑状态分类**：侧栏「已编辑 / 未编辑」可按用户是否改过轮廓、字宽、锚点或组件筛选；字库页同步显示数量。新字库和内置示例带入的标准轮廓默认未编辑，首次修改后转为已编辑。
 7. **中文字库**：右侧「字库」页查看覆盖率；「补齐缺失字符」创建缺失映射；「下一个未绘制」跳到空白字形；在侧栏切换「未绘制」筛选。
-8. **项目库**：`⌥⌘O` 或工具栏文件夹打开；保存后可「添加当前项目」，也可从磁盘添加多个项目；支持打开、Finder 显示、从库移除、移到废纸篓。
-9. **多主控**：右上选择主控进行编辑；拖动「插值」滑杆预览任意位置。`⌘2` 概览，双击字形回到画布。
+8. **项目库**：`⌥⌘O` 或从顶部「⋯」打开；保存后可「添加当前项目」，也可从磁盘添加多个项目；支持打开、Finder 显示、从库移除、移到废纸篓。
+9. **多主控**：右上选择主控进行编辑；拖动「预览字重」滑杆预览任意位置。`⌘2` 概览，双击字形回到画布。
 10. **AI 批量设计**：`⌘I` 打开 AI 面板；配置 OpenAI 兼容 API 后，选择「未绘制/未编辑/当前筛选/自定义」范围，输入风格描述，生成方案、调整滑杆、预览并应用；整批一次撤销。AI 不会上传轮廓。也可以切到「学习已设计字形」，选择 1–6 个已画好的字，先查看本机测量指标，再让 AI 识别风格或直接使用本地测量方案补全剩余字形。
 11. **自动实时预览**：底部预览条默认「自动」，跟随当前字形和最近 AI 批次；手动输入文本会切到自定义，「自动」按钮可恢复。编辑和 AI 应用后自动编译，无需手动刷新。
 12. **字距**：`⌘3` 字距视图，选择左右字形、输入数值；预览立即生效。
 13. **导出**：`⌘E` 选择实例/当前插值位置、字族名与样式名，导出 TTF；默认在 Finder 中显示。
-14. **导入**：工具栏导入按钮或菜单「导入 TTF 字体…」；支持新建项目或按字形匹配作为第二主控。
+14. **导入**：项目主页或菜单「导入 TTF 字体…」；支持新建项目或按字形匹配作为第二主控。
 15. **保存与恢复**：`⌘S`；编辑后自动保存到应用数据目录，异常退出后启动时会提示恢复。
 
 完整快捷键：[docs/SHORTCUTS.md](docs/SHORTCUTS.md)。
@@ -166,12 +170,7 @@ npm run ct-validate -- <font.ttf>   # macOS CoreText 独立加载校验（编译
 .venv/bin/python scripts/validate-font.py <font.ttf>  # fontTools 表/cmap/轮廓校验（自动识别 CJK）
 ```
 
-已实测：
-
-- 中文字库 4533 字形（4532 字符）：首次实时编译约 20–25ms，预览字体约 158KB；
-- 导出同一中文字库：fontTools 通过（3755 个汉字 codepoint、全部 glyf 可反编译），CoreText 加载成功；
-- 完整 GB2312 7540 字符（示例轮廓）编译约 250ms，cmap format 12 覆盖 7540 字符；
-- 英文双主控字库 96 字形 / 95 字符，插值与导出正常。
+可用 `node scripts/home-check.mjs` 检查首页导航、恢复和最近项目缓存。`node scripts/ui-check.mjs` 检查四种尺寸及明暗布局。详细说明见 [测试与验收](docs/TESTING.md)。
 
 `npm run e2e` 会重新生成 `artifacts/e2e/` 下的全部界面截图；`docs/images/` 是精选产品截图。
 
@@ -191,7 +190,7 @@ npm run ct-validate -- <font.ttf>   # macOS CoreText 独立加载校验（编译
 - 标准参考层固定使用内置 Noto Sans SC / Roboto，不支持导入任意参考字体、偏移/旋转/独立缩放。
 - AI 只生成风格参数并在本地基于标准字生成轮廓；不做 AI 自由手绘、图像生成/描摹、多主控 AI 或 AI 字距；每批最多 60 字。
 - AI 服务由用户自备 API Key，应用不内置 Key，也不接入云端账户系统。
-- 路径编辑目前不做布尔运算、路径连接/合并或 Figma 的 vector network；断开、闭合、反转和删除已支持。
+- 开放路径支持断开、闭合、反转和删除。布尔运算需要至少两条闭合轮廓。
 - 项目库保存的是**文件引用**而不是项目副本；移动/重命名项目文件后需要重新添加（条目会显示「文件缺失」）。
 - 应用为 Electron 桌面程序（原生窗口、菜单、文件对话框，Web 渲染层）。详见[架构说明](docs/ARCHITECTURE.md)。
 

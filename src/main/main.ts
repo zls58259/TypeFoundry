@@ -16,13 +16,14 @@ const isDev = !app.isPackaged;
 const isShot = Boolean(process.env.GF_SHOT_DIR);
 
 app.setName(APP_NAME);
-const profile = process.env.GF_USER_DATA || path.join(app.getPath("appData"), "Type Foundry Preview 0.14");
+const profile = process.env.GF_USER_DATA || path.join(app.getPath("appData"), "Type Foundry Preview 0.15");
 fs.mkdirSync(profile, { recursive: true });
 app.setPath("userData", profile);
 app.setPath("sessionData", profile);
 
 let mainWindow: BrowserWindow | null = null;
 let pendingOpenPath: string | null = null;
+let rendererReady = false;
 let editableFocus = false;
 
 function userDataFile(name: string): string {
@@ -161,6 +162,7 @@ function samplePath(): string {
 }
 
 function createWindow(): void {
+  rendererReady = false;
   mainWindow = new BrowserWindow({
     width: isShot ? Number(process.env.GF_SHOT_WIDTH)||1440 : 1440,
     height: isShot ? Number(process.env.GF_SHOT_HEIGHT)||900 : 900,
@@ -168,9 +170,9 @@ function createWindow(): void {
     minWidth: 1100,
     minHeight: 700,
     show: false,
-    backgroundColor: "#0e1014",
+    backgroundColor: "#F6F4EB",
     titleBarStyle: "hiddenInset",
-    trafficLightPosition: { x: 16, y: 15 },
+    trafficLightPosition: { x: 16, y: 19 },
     webPreferences: {
       preload: path.join(__dirname, "../preload/preload.cjs"),
       contextIsolation: true,
@@ -182,7 +184,7 @@ function createWindow(): void {
   });
 
   mainWindow.loadFile(path.join(__dirname, "../renderer/index.html"), {
-    query: { view: process.env.GF_VIEW ?? "editor" },
+    query: { view: process.env.GF_VIEW ?? "home" },
   });
 
   mainWindow.once("ready-to-show", () => {
@@ -201,12 +203,14 @@ function createWindow(): void {
   mainWindow.webContents.on("will-navigate", (event, url) => {
     if (!url.startsWith("file://")) event.preventDefault();
   });
-  mainWindow.webContents.on("did-finish-load", () => {
-    if (pendingOpenPath) {
-      mainWindow?.webContents.send("file:open", pendingOpenPath);
-      pendingOpenPath = null;
-    }
-  });
+  mainWindow.webContents.on("did-start-loading", () => { rendererReady = false; });
+}
+
+function flushPendingFile() {
+  if (pendingOpenPath && mainWindow) {
+    mainWindow.webContents.send("file:open", pendingOpenPath);
+    pendingOpenPath = null;
+  }
 }
 
 async function captureShot(): Promise<void> {
@@ -216,6 +220,14 @@ async function captureShot(): Promise<void> {
   await new Promise((resolve) => setTimeout(resolve, 1100));
   if (process.env.GF_SHOT_JS) {
     try {
+      // A hidden window has no OS focus. Emulate focus only for keyboard UI tests.
+      if (process.env.GF_SHOT_FOCUS === "1") {
+        const {debugger: driver} = mainWindow.webContents;
+        driver.attach();
+        await driver.sendCommand("Emulation.setFocusEmulationEnabled", {enabled:true});
+        await driver.sendCommand("Input.dispatchKeyEvent",{type:"rawKeyDown",key:"Tab",code:"Tab",windowsVirtualKeyCode:9});
+        await driver.sendCommand("Input.dispatchKeyEvent",{type:"keyUp",key:"Tab",code:"Tab",windowsVirtualKeyCode:9});
+      }
       const result = await mainWindow.webContents.executeJavaScript(process.env.GF_SHOT_JS);
       console.log(`[shot] eval result: ${JSON.stringify(result)}`);
       await new Promise((resolve) => setTimeout(resolve, 700));
@@ -224,7 +236,7 @@ async function captureShot(): Promise<void> {
     }
   }
   const image = await mainWindow.webContents.capturePage();
-  const view = process.env.GF_VIEW ?? "editor";
+  const view = process.env.GF_VIEW ?? "home";
   const shotName = process.env.GF_SHOT_NAME ?? view;
   const file = path.join(dir, `shot-${shotName}.png`);
   fs.writeFileSync(file, image.toPNG());
@@ -392,13 +404,11 @@ function registerIpc(): void {
     if (result.canceled || result.filePaths.length === 0) return null;
     const file = result.filePaths[0];
     const data = readProjectFile(file);
-    addRecent({ path: file, name: projectNameFromPath(file), modifiedAt: data.modifiedAt });
     return { ...data, isSample: false };
   });
 
   ipcMain.handle("project:open-path", (_event, file: string) => {
     const data = readProjectFile(file);
-    addRecent({ path: file, name: projectNameFromPath(file), modifiedAt: data.modifiedAt });
     return { ...data, isSample: false };
   });
 
@@ -431,7 +441,6 @@ function registerIpc(): void {
       }
       fs.renameSync(tmp, target);
       const modifiedAt = fs.statSync(target).mtimeMs;
-      addRecent({ path: target, name: projectNameFromPath(target), modifiedAt });
       return { path: target, modifiedAt };
     },
   );
@@ -480,6 +489,13 @@ function registerIpc(): void {
     const file = path.resolve(request.path);
     const list = loadProjectLibrary();
     const index = list.findIndex((entry) => entry.path === file);
+    // Renderer calls this only for a successfully parsed or committed snapshot.
+    const summary = projectLibraryRequest(request);
+    if (fs.existsSync(file)) {
+      const {name, familyName, glyphCount, masterCount, specimen} = summary;
+      addRecent({path:file, name, familyName, glyphCount, masterCount, specimen,
+        modifiedAt:fs.statSync(file).mtimeMs});
+    }
     if (index < 0) return refreshProjectLibrary(list);
     const updated = {
       ...list[index],
@@ -616,6 +632,8 @@ function registerIpc(): void {
     }
   });
   ipcMain.on("ui:ready", () => {
+    rendererReady = true;
+    flushPendingFile();
     if (isShot) void captureShot();
   });
 }
@@ -629,7 +647,7 @@ app.whenReady().then(() => {
   registerAiIpc();
   registerIpc();
   refreshMenu();
-  createWindow();
+  if (!mainWindow) createWindow();
   app.on("activate", () => {
     if (BrowserWindow.getAllWindows().length === 0) createWindow();
   });
@@ -641,6 +659,9 @@ app.on("window-all-closed", () => {
 
 app.on("open-file", (event, file) => {
   event.preventDefault();
-  if (mainWindow) mainWindow.webContents.send("file:open", file);
-  else pendingOpenPath = file;
+  if (mainWindow && rendererReady) mainWindow.webContents.send("file:open", file);
+  else {
+    pendingOpenPath = file;
+    if (!mainWindow && app.isReady()) createWindow();
+  }
 });

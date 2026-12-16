@@ -190,11 +190,11 @@ export function ProjectLibraryDialog({
         {!canAddCurrent ? (
           <div className="project-library-hint">
             {isSample || !projectPath
-              ? "当前项目尚未保存（或仍是示例），保存后才能添加到项目库。"
+              ? "保存项目后即可添加。也可以直接添加磁盘上的项目文件。"
               : "当前项目有未保存更改，保存后才能添加到项目库。"}
           </div>
         ) : (
-          <div className="project-library-hint">当前项目已保存且没有未保存更改，可以添加到项目库；也可以从磁盘添加多个 `.typefoundry`，并兼容旧版项目文件。</div>
+          <div className="project-library-hint">可添加当前项目，或从磁盘选择多个项目文件。兼容旧版格式。</div>
         )}
         {error ? <div className="dialog-error">{error}</div> : null}
         {loading ? (
@@ -221,7 +221,7 @@ export function ProjectLibraryDialog({
                 >
                   <div className="project-library-preview">
                     {entry.specimen ? <svg width="44" height="44" viewBox="0 0 100 100" aria-label="首个主控的字形样张">
-                      <path d={entry.specimen} fill="currentColor" fillRule="evenodd"/>
+                      <path d={entry.specimen} fill="currentColor" fillRule="nonzero"/>
                     </svg> : <span>{entryPreview(entry)}</span>}
                   </div>
                   <div className="project-library-info">

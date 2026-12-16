@@ -21,15 +21,15 @@ export function projectLibraryRequest(project: Project, path: string): ProjectLi
 }
 
 // A small local vector thumbnail avoids reopening every project in the library.
-function projectSpecimen(project: Project): string | undefined {
+export function projectSpecimen(project: Project, preferred?: string): string | undefined {
   const master = project.masters[0]?.id;
   if (!master) return;
-  const sample = new Set(Array.from(project.meta.sampleText || "").slice(0,12).map(c=>c.codePointAt(0)));
+  const sample = new Set(Array.from(preferred || project.meta.sampleText || "").slice(0,12).map(c=>c.codePointAt(0)));
   let fallback;
   for (const name of project.glyphOrder) {
     const glyph = project.glyphs[name];
     const layer = glyph?.layers[master];
-    if (!layer || name === ".notdef" || !layer.contours.length) continue;
+    if (!layer || name === ".notdef" || (!layer.contours.length && !layer.components?.length)) continue;
     fallback ??= glyph;
     if (glyph.unicodes.some(cp=>sample.has(cp))) {fallback=glyph;break;}
   }
@@ -39,7 +39,7 @@ function projectSpecimen(project: Project): string | undefined {
   const w=bounds.xMax-bounds.xMin, h=bounds.yMax-bounds.yMin;
   const k=86/Math.max(1,w,h);
   const point=({x,y}:{x:number;y:number})=>
-    Math.round(50+(x-bounds.xMin-w/2)*k)+" "+Math.round(50-(y-bounds.yMin-h/2)*k);
+    (50+(x-bounds.xMin-w/2)*k).toFixed(2)+" "+(50-(y-bounds.yMin-h/2)*k).toFixed(2);
   const {own,components}=resolvedContours(project,fallback,master);
   let d="";
   for (const contour of [...own,...components.map(c=>c.contour)]) {

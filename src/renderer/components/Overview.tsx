@@ -1,3 +1,4 @@
+import {ink} from "../theme.ts";
 import { libraryIndex } from "../libraryIndex.ts";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import type { Glyph } from "../../shared/types.ts";
@@ -19,10 +20,10 @@ function median(values: number[]): number {
   return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
 }
 
-const CARD_HEIGHT = 152;
-const CARD_GAP = 10;
-const CARD_MIN_WIDTH = 120;
-const GRID_PAD = 28;
+const CARD_HEIGHT = 176;
+const CARD_GAP = 8;
+const CARD_MIN_WIDTH = 136;
+const GRID_PAD = 24;
 
 export function Overview() {
   const project = useStore(() => store.settledProject);
@@ -181,8 +182,8 @@ export function Overview() {
             <GlyphThumb
               glyph={glyph}
               masterId={masterId}
-              size={68}
-              color={glyph.name === currentGlyph ? (theme === "light" ? "#0d9488" : "#5eead4") : theme === "light" ? "#26333f" : "#dbe6ee"}
+              size={86}
+              color={glyph.name === currentGlyph ? (theme === "light" ? ink.light.accent : ink.dark.accent) : theme === "light" ? "#26333f" : "#dbe6ee"}
             />
           ) : (
             <span className="glyph-card-placeholder">{displayGlyphName(glyph)}</span>

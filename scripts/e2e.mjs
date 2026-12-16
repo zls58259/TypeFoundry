@@ -28,7 +28,7 @@ function runCase(name, options = {}) {
     GF_USER_DATA: userData,
     GF_SHOT_DIR: artifacts,
     GF_SHOT_NAME: name,
-    ...(options.view ? { GF_VIEW: options.view } : {}),
+    GF_VIEW: options.view ?? "editor",
     ...(options.js ? { GF_SHOT_JS: options.js } : {}),
     ...(options.env ?? {}),
   };
@@ -698,7 +698,7 @@ const railsShapes = runCase("28-editor-rails-shapes", {
     const topTools=document.querySelectorAll(".tool-group").length;
     const leftButtons=document.querySelectorAll(".tool-rail .rail-btn").length;
     const rightButtons=document.querySelectorAll(".path-rail .rail-btn").length;
-    const options=!!document.querySelector(".tool-options");
+    const options=!!document.querySelector(".inspector .tool-options");
     const ai=document.querySelector(".ai-text-btn")?.textContent?.trim();
     s.addGlyph("shape_test",0x4E02);
     await wait(250);
@@ -724,8 +724,9 @@ const railsShapes = runCase("28-editor-rails-shapes", {
     const ids=layer().contours.map(c=>c.id);
     s.setSelection({nodes:[],handles:[],anchors:[],components:[],contourIds:ids.slice(0,2)});
     await wait(120);
-    const union=[...document.querySelectorAll(".tool-rail .rail-btn")].find(btn=>btn.getAttribute("aria-label")==="合并路径");
-    union?.click();
+    const union=[...document.querySelectorAll(".path-rail .boolean-group:not([hidden]) .rail-btn")].find(btn=>btn.getAttribute("aria-label")==="合并路径");
+    if(!union?.offsetWidth)throw new Error("Missing contextual boolean operation");
+    union.click();
     await wait(500);
     const afterUnion={contours:layer().contours.length,selected:s.getState().ui.selection.contourIds.length,compile:s.getState().ui.compile.status};
     s.undo(); await wait(300);
@@ -734,7 +735,7 @@ const railsShapes = runCase("28-editor-rails-shapes", {
   })()`,
 });
 assert.equal(railsShapes.evalResult.topTools, 0);
-assert.ok(railsShapes.evalResult.leftButtons >= 13);
+assert.equal(railsShapes.evalResult.leftButtons,9);
 assert.ok(railsShapes.evalResult.rightButtons >= 9);
 assert.equal(railsShapes.evalResult.options, true);
 assert.equal(railsShapes.evalResult.ai, "AI");

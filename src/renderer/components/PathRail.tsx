@@ -1,9 +1,18 @@
+import {BOOLEAN_INFO} from "../toolDescriptions.ts";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { isRoundableCorner, maxCornerRadius } from "../../core/cornerRounding.ts";
 import { useStore } from "../hooks.ts";
 import { store } from "../store.ts";
 import { Icon, NumberField } from "./Controls.tsx";
 import { Tooltip } from "./Tooltip.tsx";
+
+const BOOLEAN_TOOLS = ["union", "subtract", "intersect", "exclude"] as const;
+const BOOLEAN_ICON = {
+  union: "boolean-union",
+  subtract: "boolean-subtract",
+  intersect: "boolean-intersect",
+  exclude: "boolean-exclude",
+} as const;
 
 type AlignAction =
   | { axis: "x" | "y"; mode: "min" | "center" | "max"; label: string }
@@ -49,6 +58,7 @@ export function PathRail() {
   const hasNodes = selection.nodes.length > 0;
   const hasAnchors = selection.anchors.length > 0;
   const hasContours = selection.contourIds.length > 0 || hasNodes;
+  const selectedPaths = new Set([...selection.contourIds,...selection.nodes.map(n=>n.contourId)]).size;
   const hasSelection = hasNodes || hasAnchors || hasContours;
 
   useEffect(() => {
@@ -162,7 +172,29 @@ export function PathRail() {
           </button>
         </Tooltip>
       </div>
-      <div className="rail-spacer" />
+      <div className="rail-group boolean-group" role="group" aria-label="布尔运算" hidden={selectedPaths<2}>
+        <span>布尔运算</span>
+        {BOOLEAN_TOOLS.map((id) => {
+          const t = BOOLEAN_INFO[id];
+          return (
+            <Tooltip
+              key={id}
+              label={t.label}
+              description={`${t.description} 至少需要两条闭合路径。`}
+            >
+              <button
+                className="rail-btn"
+                disabled={selectedPaths < 2}
+                onClick={() => void store.applyBoolean(id)}
+                aria-label={`${t.label}路径`}
+              >
+                <Icon name={BOOLEAN_ICON[id]} size={17} />
+              </button>
+            </Tooltip>
+          );
+        })}
+      </div>
+
 
       {cornerOpen ? (
         <div className="rail-popover corner-popover" role="dialog" aria-label="圆角设置">

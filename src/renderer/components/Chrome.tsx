@@ -1,3 +1,4 @@
+import {BrandMark} from "./BrandMark.tsx";
 import type { Master } from "../../shared/types.ts";
 import { useStore } from "../hooks.ts";
 import { store } from "../store.ts";
@@ -24,48 +25,23 @@ function ToolbarIcon({
   );
 }
 
-export function TitleBar({onSave,onExport}:{onSave:()=>void;onExport:()=>void}) {
-  const projectName = useStore((s) => s.project.meta.name);
-  const dirty = useStore((s) => s.ui.dirty);
-  const isSample = useStore((s) => s.ui.isSample);
-  const saving = useStore(s=>s.ui.saving);
-  return (
-    <header className="titlebar">
-      <div className="titlebar-left">
-        <div className="brand">
-          <span className="brand-mark">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
-              <path d="M4 4.5h16v3h-6.6V20h-2.8V7.5H4z" fill="currentColor" />
-            </svg>
-          </span>
-          <span className="brand-name">Type Foundry</span>
-          <span className="brand-sub">铸字工场</span>
-        </div>
-      </div>
-      <div className="titlebar-center">
-        <span className="doc-name">{projectName || "未命名字体"}</span>
-        {isSample ? <span className="badge-sample">示例</span> : null}
-        {dirty ? <span className="doc-dirty" title="有未保存的更改" /> : null}
-      </div>
-      <div className="titlebar-right">
-        <button className="save-action" disabled={saving} onClick={onSave} title="保存项目 ⌘S">{saving?"保存中…":"保存"}</button>
-        <button className="export-action" disabled={saving} onClick={onExport}><Icon name="export" size={14}/>导出</button>
-      </div>
-    </header>
-  );
-}
-
 export function Toolbar({
+  onHome, onSave, onExport,
   onImport,
   onCommand,
   onProjectLibrary,
   onAiBatch,
 }: {
+  onHome:()=>void; onSave:()=>void; onExport:()=>void;
   onImport: () => void;
   onCommand: () => void;
   onProjectLibrary: () => void;
   onAiBatch: () => void;
 }) {
+  const projectName = useStore((s) => s.project.meta.name);
+  const dirty = useStore((s) => s.ui.dirty);
+  const isSample = useStore((s) => s.ui.isSample);
+  const saving = useStore(s=>s.ui.saving);
   const layout = useStore(s=>s.ui.layout);
   const focus = useStore(s=>s.ui.focusMode);
   const appearance = useStore(s=>s.ui.appearance);
@@ -79,15 +55,16 @@ export function Toolbar({
   const previewOpen = useStore((s) => s.ui.previewOpen);
   const showFontBox = useStore((s) => s.ui.showFontBox);
   const showReference = useStore((s) => s.ui.showReference);
-  const location = useStore((s) => s.ui.location);
   const masters = useStore((s) => s.project.masters);
   const currentMasterId = useStore((s) => s.ui.currentMasterId);
-  const minWeight = Math.min(...masters.map((m) => m.weight));
-  const maxWeight = Math.max(...masters.map((m) => m.weight));
-  const current = masters.find((m) => m.id === currentMasterId) ?? masters[0];
-
   return (
-    <div className="toolbar">
+    <header className="toolbar">
+      <button onClick={onHome} className="go-home" aria-label="返回项目首页" title="返回项目首页"><BrandMark/></button>
+      <div className="doc-title">
+        <span className="doc-name" title={projectName}>{projectName || "未命名字体"}</span>
+        {isSample && <span className="badge-sample">示例</span>}
+        {dirty && <span className="doc-dirty" title="尚未保存" />}
+      </div>
       <IconButton icon="sidebar" active={layout.sidebar&&!focus} title="显示或隐藏字形栏" onClick={()=>panel("sidebar")} />
       <div className="view-tabs">
         {(
@@ -110,20 +87,11 @@ export function Toolbar({
           );
         })}
       </div>
-      <Tooltip
-        label={info("ai").label}
-        shortcut={info("ai").shortcut}
-        description={info("ai").description}
-      >
-        <button className="ai-text-btn" aria-label="AI 批量设计" onClick={onAiBatch}>
-          AI
-        </button>
-      </Tooltip>
       <div className="toolbar-spacer" />
       <Tooltip label={info("master").label} description={info("master").description}>
         <div className="master-picker">
           <Icon name="master" size={14} />
-          <select
+          <select aria-label="当前编辑主控"
             value={currentMasterId}
             onChange={(e) => store.setMaster(e.target.value)}
             className="bare-select"
@@ -137,48 +105,34 @@ export function Toolbar({
           <Icon name="chevron" size={12} />
         </div>
       </Tooltip>
-      <Tooltip label={info("interp").label} description={info("interp").description}>
-        <div className="interp">
-        <span className="interp-label">插值</span>
-        <input
-          className="slider"
-          type="range"
-          min={minWeight}
-          max={maxWeight}
-          step={1}
-            value={Math.min(maxWeight, Math.max(minWeight, location))}
-            onChange={(e) => store.setLocation(Number(e.target.value))}
-            aria-label="预览插值位置（不影响当前编辑主控）"
-          />
-          <span className="interp-value">{Math.round(location)}</span>
-        </div>
+      <Tooltip
+        label={info("ai").label}
+        shortcut={info("ai").shortcut}
+        description={info("ai").description}
+      >
+        <button className="ai-text-btn" aria-label="AI 批量设计" onClick={onAiBatch}>
+          AI
+        </button>
       </Tooltip>
       <div className="toolbar-spacer" />
-      <ToolbarIcon id="grid" icon="grid" active={grid} onClick={() => store.toggleGrid()} />
-      <ToolbarIcon
-        id="frame"
-        icon="frame"
-        active={showFontBox}
-        onClick={() => store.setShowFontBox(!showFontBox)}
-      />
-      <ToolbarIcon
-        id="reference"
-        icon="ghost"
-        active={showReference}
-        onClick={() => store.setShowReference(!showReference)}
-      />
       <ToolbarIcon id="preview" icon="eye" active={previewOpen&&!focus} onClick={()=>store.togglePreview()} />
       <div className="tool-sep" />
-      <ToolbarIcon id="project-library" icon="folder" onClick={onProjectLibrary} />
       <ToolbarIcon id="command" icon="command" onClick={onCommand} />
       <IconButton icon="focus" active={focus} title="专注模式 ⇧⌘F" onClick={()=>store.toggleFocus()} />
       <IconButton icon="inspector" active={layout.inspector&&!focus} title="显示或隐藏属性栏" onClick={()=>panel("inspector")} />
+      <button className="save-action" disabled={saving} onClick={onSave} title="保存项目 ⌘S">{saving?"保存中…":"保存"}</button>
+      <button className="export-action" disabled={saving} onClick={onExport}><Icon name="export" size={14}/>导出</button>
       <button className="icon-btn" popoverTarget="studio-menu" aria-label="更多操作与外观" title="更多操作与外观"><Icon name="more"/></button>
       <div popover="auto" id="studio-menu" className="studio-menu" onClick={e=>{
         if ((e.target as Element).closest("button")) e.currentTarget.hidePopover();
       }}>
+        <button onClick={onProjectLibrary}>项目库<span>⌥⌘O</span></button>
         <button onClick={onImport}>导入字体…</button>
         <button onClick={()=>store.resetLayout()}>恢复默认布局</button>
+        <div className="menu-label">画布辅助</div>
+        <button aria-pressed={grid} onClick={()=>store.toggleGrid()}>网格<span>{grid?"✓":""}</span></button>
+        <button aria-pressed={showFontBox} onClick={()=>store.setShowFontBox(!showFontBox)}>字体辅助框<span>{showFontBox?"✓":""}</span></button>
+        <button aria-pressed={showReference} onClick={()=>store.setShowReference(!showReference)}>参考字<span>{showReference?"✓":""}</span></button>
         <div className="menu-label">外观</div>
         {([["system","跟随系统"],["light","浅色"],["dark","深色"]] as const).map(([id,label])=>
           <button key={id} aria-pressed={appearance===id} onClick={()=>store.setTheme(id)}>{label}<span>{appearance===id?"✓":""}</span></button>)}
@@ -186,7 +140,7 @@ export function Toolbar({
         <button onClick={()=>store.setUI({shortcutsOpen:true})}>键盘快捷键</button>
         <button onClick={()=>store.setUI({aboutOpen:true})}>关于铸字工场</button>
       </div>
-    </div>
+    </header>
   );
 }
 

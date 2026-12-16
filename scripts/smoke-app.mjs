@@ -46,7 +46,7 @@ async function inspect(){
 
 const dir=fs.mkdtempSync(path.join(os.tmpdir(),"tf-smoke-"));
 const file=path.join(dir,"saved.typefoundry");
-const env={...process.env,GF_SHOT_DIR:dir,GF_USER_DATA:dir,GF_SAVE_PATH:file,GF_SHOT_JS:"("+inspect.toString()+")()"};
+const env={...process.env,GF_VIEW:"editor",GF_SHOT_DIR:dir,GF_USER_DATA:dir,GF_SAVE_PATH:file,GF_SHOT_JS:"("+inspect.toString()+")()"};
 delete env.ELECTRON_RUN_AS_NODE;
 const proc=spawnSync(path.join(process.argv[2],"Contents/MacOS/Type Foundry"),[],{env,encoding:"utf8",timeout:90000});
 console.log(proc.stdout,proc.stderr);

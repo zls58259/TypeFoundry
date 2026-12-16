@@ -4,7 +4,7 @@ export type Layout = {
   left: number; right: number; bottom: number;
   sidebar: boolean; inspector: boolean;
 };
-export const defaults: Layout = {left:232, right:272, bottom:150, sidebar:true, inspector:true};
+export const defaults: Layout = {left:220, right:264, bottom:120, sidebar:true, inspector:true};
 export const limits = {left:[208,340], right:[256,380], bottom:[112,360]} as const;
 export function constrain(key: Dimension, n: number): number {
   const [min,max] = limits[key];

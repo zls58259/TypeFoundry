@@ -1,3 +1,4 @@
+import {BrandMark} from "./BrandMark.tsx";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import type { Glyph, ParsedFont, Project } from "../../shared/types.ts";
 import type { AutosavePayload } from "../../shared/ipc.ts";
@@ -77,6 +78,10 @@ export function CommandPalette({
     return () => window.removeEventListener("keydown", onKey, true);
   }, [open, filtered, index, onClose]);
 
+  useEffect(()=>{
+    if(open) document.querySelector(".palette-item.active")?.scrollIntoView({block:"nearest"});
+  },[index,open,filtered]);
+
   if (!open) return null;
   return (
     <div className="palette-backdrop" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
@@ -84,7 +89,7 @@ export function CommandPalette({
         <div className="palette-search">
           <Icon name="command" size={15} />
           <input
-            ref={inputRef}
+            aria-label="搜索命令或快捷键" ref={inputRef}
             value={query}
             onChange={(e) => {
               setQuery(e.target.value);
@@ -175,7 +180,7 @@ export function ExportDialog({
   return (
     <Modal
       title="导出字体"
-      subtitle="导出与预览使用同一份编译结果；TTF（glyf）包含 cmap、度量与字距表。"
+      subtitle="TrueType 字体（.ttf） · 包含字符映射、字形度量和字距。"
       onClose={onClose}
       wide
       footer={
@@ -503,11 +508,7 @@ export function AboutDialog({ open, onClose }: { open: boolean; onClose: () => v
   return (
     <Modal title={APP_DISPLAY_NAME} subtitle="原生 macOS 字体编辑器 · 实时编译工作流" onClose={onClose}>
       <div className="about">
-        <div className="about-mark">
-          <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
-            <path d="M4 4.5h16v3h-6.6V20h-2.8V7.5H4z" fill="currentColor" />
-          </svg>
-        </div>
+        <BrandMark size={88} />
         <p>
           版本 {APP_VERSION} · Electron {window.typefoundry?.version ?? ""} · Chromium {window.typefoundry?.chrome ?? ""}
         </p>
@@ -596,21 +597,16 @@ export function RecoveryBanner({
   onDiscard: () => void;
 }) {
   return (
-    <div className="recovery-banner">
-      <Icon name="info" size={15} />
-      <span>
-        发现自动保存的更改（{new Date(payload.savedAt).toLocaleString("zh-CN")} · {payload.projectName}
-        ）。是否恢复？
-      </span>
-      <div className="recovery-actions">
-        <button className="ghost-btn small" onClick={onDiscard}>
-          忽略并清除
-        </button>
-        <button className="primary-btn small" onClick={onRestore}>
-          恢复
-        </button>
+    <Modal title="恢复上次编辑" subtitle="上次退出时，有一份尚未保存的自动备份。" onClose={onRestore}
+      footer={<>
+        <button className="ghost-btn small" onClick={onDiscard}>忽略并清除</button>
+        <button className="primary-btn" onClick={onRestore} autoFocus>继续编辑</button>
+      </>}>
+      <div className="recovery-summary">
+        <BrandMark size={52}/>
+        <div><strong>{payload.projectName}</strong><p>{new Date(payload.savedAt).toLocaleString("zh-CN")}</p></div>
       </div>
-    </div>
+    </Modal>
   );
 }
 
@@ -628,7 +624,7 @@ export function Toast({
   }, [toast?.at, onClose]);
   if (!toast) return null;
   return (
-    <div className={`toast ${toast.kind}`}>
+    <div className={`toast ${toast.kind}`} role={toast.kind==="error"?"alert":"status"}>
       <span>{toast.message}</span>
       <button onClick={onClose} aria-label="关闭提示">
         <Icon name="close" size={13} />

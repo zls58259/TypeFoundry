@@ -30,7 +30,7 @@ export function ToolOptionsBar() {
   });
   const settings = useStore((s) => s.ui.shapeSettings);
   const preview = useStore((s) => s.ui.shapePreview);
-  const cursor = useStore((s) => s.ui.cursor);
+  const cursor = useStore((s) => s.ui.tool==="pen" || s.ui.tool==="mark" ? s.ui.cursor : null);
   const shapeMode = SHAPE_TOOLS.has(tool);
   const toolInfo = info(tool);
 
@@ -68,7 +68,7 @@ export function ToolOptionsBar() {
     <div className="tool-options" role="toolbar" aria-label="工具参数">
       <div className="opt-tool-name">
         <Icon name={TOOL_ICON[tool] ?? "info"} size={14} />
-        <strong>{toolInfo.label}</strong>
+        <strong>{selected.contours.length && !shapeMode ? selected.nodeCount===1 ? "节点属性" : "路径变换" : toolInfo.label}</strong>
         {toolInfo.shortcut ? <kbd>{toolInfo.shortcut}</kbd> : null}
       </div>
       <span className="opt-sep" />
@@ -119,21 +119,27 @@ export function ToolOptionsBar() {
         </>
       ) : tool === "select" || tool === "anchor" ? (
         <>
-          <span className="opt-label">X</span>
-          <span className="opt-value">{primary ? Math.round(primary.x) : cursor ? Math.round(cursor.x) : "—"}</span>
-          <span className="opt-label">Y</span>
-          <span className="opt-value">{primary ? Math.round(primary.y) : cursor ? Math.round(cursor.y) : "—"}</span>
-          <span className="opt-label">W</span>
-          <span className="opt-value">{selected.bounds && !selected.bounds.empty ? Math.round(selected.bounds.xMax - selected.bounds.xMin) : "—"}</span>
-          <span className="opt-label">H</span>
-          <span className="opt-value">{selected.bounds && !selected.bounds.empty ? Math.round(selected.bounds.yMax - selected.bounds.yMin) : "—"}</span>
-          <span className="opt-label">N</span>
-          <span className="opt-value">{selected.nodeCount}</span>
+          {selected.bounds && <>
+            <div className="selection-fields">
+              {(["x","y"] as const).map(axis=>{
+                const origin = primary ? primary[axis] : axis==="x"?selected.bounds!.xMin:selected.bounds!.yMin;
+                return <NumberField key={axis} label={axis.toUpperCase()} value={Number(origin.toFixed(2))}
+                  onCommit={n=>{if(n!==Number(origin.toFixed(2)))store.nudgeSelected(axis==="x"?n-origin:0,axis==="y"?n-origin:0)}} />;
+              })}
+            </div>
+            {primary && selection.nodes.length===1 ?
+              <div className="node-details">
+                <b>{primary.type==="smooth"?"平滑节点":"角节点"}</b>
+                <span>入柄 {Math.round(primary.inX)}, {Math.round(primary.inY)}</span>
+                <span>出柄 {Math.round(primary.outX)}, {Math.round(primary.outY)}</span>
+              </div> :
+              <span className="opt-readout">W {Math.round(selected.bounds.xMax-selected.bounds.xMin)}　H {Math.round(selected.bounds.yMax-selected.bounds.yMin)}　{selected.nodeCount} 节点</span>}
+          </>}
           {selected.corners.length ? (
             <>
-              <span className="opt-label">R</span>
+
               <NumberField
-                label=""
+                label="圆角"
                 value={cornerRadius}
                 onCommit={(value) => store.setSelectedCornerRadius(value)}
                 min={0}

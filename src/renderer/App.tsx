@@ -18,7 +18,9 @@ import { EditorWorkspace } from "./components/EditorWorkspace.tsx";
 import { Inspector } from "./components/Inspector.tsx";
 import { PreviewBar } from "./components/PreviewBar.tsx";
 import { AiBatchDialog } from "./components/AiBatchDialog.tsx";
-import { TitleBar, Toolbar, StatusBar } from "./components/Chrome.tsx";
+import { BrandMark } from "./components/BrandMark.tsx";
+import { Home } from "./components/Home.tsx";
+import { Toolbar, StatusBar } from "./components/Chrome.tsx";
 import { Overview } from "./components/Overview.tsx";
 import { KerningView } from "./components/KerningView.tsx";
 import {
@@ -143,6 +145,17 @@ export function App() {
   } | null>(null);
   const componentWorld = useRef<Vec2>({ x: 0, y: 0 });
   const bootStarted = useRef(false);
+  const [page, setPage] = useState<"start" | "work" | "return">("start");
+  const [pendingFile, setPendingFile] = useState<string | null>(null);
+  const [builtIn,setBuiltIn] = useState<Project|null>(null);
+  const openSequence = useRef(0);
+  const recent = useStore(s=>s.ui.recent);
+  const enter = useCallback(() => setPage("work"), []);
+  const returnHome = useCallback(() => {
+    if (store.getState().ui.recovery) return;
+    canvasApi.finishPen();
+    setPage("return");
+  }, []);
 
   // ---------- boot ----------
   useEffect(() => {
@@ -163,6 +176,8 @@ export function App() {
               keepRecovery: true,
             });
             store.setRecovery(recoveryPayload);
+            enter();
+            void gf.sample().then(s=>setBuiltIn(deserializeProject(s.json))).catch(()=>{});
             loaded = true;
           } catch {
             store.toast("自动保存文件已损坏，已回退到示例项目", "error");
@@ -171,7 +186,9 @@ export function App() {
         if (!loaded) {
           try {
             const sample = await gf.sample();
-            store.replaceProject(deserializeProject(sample.json), {
+            const initial = deserializeProject(sample.json);
+            setBuiltIn(initial);
+            store.replaceProject(initial, {
               path: null,
               isSample: true,
               dirty: false,
@@ -185,6 +202,7 @@ export function App() {
         const params = new URLSearchParams(window.location.search);
         const requestedView = params.get("view");
         if (requestedView === "overview" || requestedView === "kerning" || requestedView === "editor") {
+          enter();
           store.setView(requestedView);
         }
         const requestedGlyph = params.get("glyph");
@@ -240,13 +258,10 @@ export function App() {
     }
   }, [showFontBox, showReference, referenceSource, referenceOpacity]);
 
-  // ---------- title ----------
+  // Cursor updates must not force an IPC title change.
   useEffect(() => {
-    return store.subscribe(() => {
-      const { project, ui } = store.getState();
-      gf?.setTitle(`${project.meta.name}${ui.dirty ? " — 已编辑" : ""}`, ui.dirty);
-    });
-  }, []);
+    gf?.setTitle(page==="work" ? project.meta.name+(dirty?" — 已编辑":"") : APP_NAME,dirty);
+  }, [page, project.meta.name, dirty]);
 
   // ---------- autosave ----------
   useEffect(() => {
@@ -297,14 +312,21 @@ export function App() {
   // ---------- project io ----------
   const confirmDiscard = useCallback((): boolean => {
     const state = store.getState();
+    if (state.ui.recovery || state.ui.saving) {
+      store.toast(state.ui.recovery ? "请先处理自动恢复" : "正在保存，请稍后再切换项目", "info");
+      return false;
+    }
     if (!state.ui.dirty) return true;
-    return window.confirm("当前项目有未保存的更改。继续操作会丢失这些更改（自动保存仍会保留一份），确定继续？");
+    return window.confirm("当前项目有未保存的更改。确定放弃更改并切换项目吗？");
   }, []);
 
   const loadResult = useCallback(
     (result: { path: string | null; json: string; isSample?: boolean }) => {
       try {
         const project = deserializeProject(result.json);
+        if (!confirmDiscard()) return;
+        enter();
+        store.setView("editor");
         store.replaceProject(project, {
           path: result.path,
           isSample: Boolean(result.isSample),
@@ -312,20 +334,25 @@ export function App() {
         compileRef.current?.schedule(0);
         void gf.autosaveClear();
         setAutosaveAt(null);
-        void refreshRecent();
-        if (result.path) void gf.projectLibraryTouch(result.path);
+        if (result.path) {
+          void gf.projectLibraryUpdate(projectLibraryRequest(project,result.path))
+            .then(refreshRecent).catch(()=>store.toast("无法更新最近项目","error"));
+          void gf.projectLibraryTouch(result.path);
+        }
       } catch (error) {
         store.toast(`项目打开失败：${(error as Error).message}`, "error");
       }
     },
-    [refreshRecent],
+    [refreshRecent,confirmDiscard,enter],
   );
 
   const doOpenPath = useCallback(
     async (path: string) => {
       try {
+        const sequence = ++openSequence.current;
+        const session = store.session;
         const result = await gf.openPath(path);
-        loadResult(result);
+        if (session === store.session && sequence === openSequence.current) loadResult(result);
       } catch (error) {
         store.toast(`无法打开文件：${(error as Error).message}`, "error");
       }
@@ -335,22 +362,25 @@ export function App() {
 
   const doNew = useCallback(() => {
     if (!confirmDiscard()) return;
+    enter();
+    store.setView("editor");
     store.replaceProject(createEmptyProject("Untitled"), { path: null, isSample: false });
     compileRef.current?.schedule(0);
     void gf.autosaveClear();
     setAutosaveAt(null);
     store.toast("已新建空白项目", "success");
-  }, [confirmDiscard]);
+  }, [confirmDiscard,enter]);
 
   const doOpen = useCallback(async () => {
-    if (!confirmDiscard()) return;
     try {
+      const sequence = ++openSequence.current;
+      const session = store.session;
       const result = await gf.openProject();
-      if (result) loadResult(result);
+      if (result && session === store.session && sequence === openSequence.current) loadResult(result);
     } catch (error) {
       store.toast(`打开失败：${(error as Error).message}`, "error");
     }
-  }, [confirmDiscard, loadResult]);
+  }, [loadResult]);
 
   const doSave = useCallback(
     async (saveAs = false) => {
@@ -371,8 +401,8 @@ export function App() {
           void gf.autosaveClear();
           setAutosaveAt(null);
         }
-        void gf.projectLibraryUpdate(projectLibraryRequest(state.project, result.path));
-        await refreshRecent();
+        void gf.projectLibraryUpdate(projectLibraryRequest(state.project, result.path))
+          .then(refreshRecent).catch(()=>store.toast("无法更新最近项目","error"));
         store.toast(`已保存到 ${result.path}`, "success");
       } catch (error) {
         store.toast(`保存失败：${(error as Error).message}`, "error");
@@ -413,6 +443,7 @@ export function App() {
       if (!parsed) return;
       try {
         if (options.mode === "new") {
+          if (!confirmDiscard()) return;
           const project = projectFromParsedFont(parsed, {
             scope: options.scope,
             familyName: options.familyName,
@@ -420,9 +451,11 @@ export function App() {
             weight: parsed.metrics.weightClass || 400,
             metaName: options.familyName,
           });
+          store.setView("editor");
           store.replaceProject(project, { path: null, isSample: false, dirty: true });
           compileRef.current?.schedule(0);
           void gf.autosaveClear();
+          setAutosaveAt(null);
           store.toast(`已导入 ${project.glyphOrder.length} 个字形`, "success");
         } else {
           store.updateProject((draft) => {
@@ -434,12 +467,13 @@ export function App() {
           compileRef.current?.schedule(0);
           store.toast(`已将 ${options.masterName} 作为主控导入`, "success");
         }
+        enter();
         setImportState(null);
       } catch (error) {
         store.toast(`导入失败：${(error as Error).message}`, "error");
       }
     },
-    [importState],
+    [importState,confirmDiscard,enter],
   );
 
   const doExport = useCallback(
@@ -578,17 +612,24 @@ export function App() {
       },
       { regular, bold },
     );
+    if (!confirmDiscard()) return;
+    enter();
+    store.setView("editor");
     store.replaceProject(created.project, { path: null, isSample: false, dirty: true });
     compileRef.current?.schedule(0);
     void gf.autosaveClear();
     setAutosaveAt(null);
     store.toast(`已创建 ${created.codepointCount} 字符的${preset.label}`, "success");
-  }, []);
+  }, [confirmDiscard,enter]);
 
   // ---------- commands ----------
   const handleCommand = useCallback(
     (command: MenuCommand) => {
       if (applyFocusedTextCommand(command)) return;
+      if (store.getState().ui.recovery) return;
+      if (page !== "work" && !["open","new","new-library","import-font","project-library","shortcuts","about"].includes(command)) {
+        if (page !== "return" || !["save","save-as"].includes(command)) return;
+      }
       switch (command) {
         case "new":
           doNew();
@@ -696,7 +737,7 @@ export function App() {
           break;
       }
     },
-    [doCopy, doCut, doDuplicateGlyph, doImport, doNew, doOpen, doPaste, doSave, nextGlyph, openExport, togglePreview],
+    [page,doCopy, doCut, doDuplicateGlyph, doImport, doNew, doOpen, doPaste, doSave, nextGlyph, openExport, togglePreview],
   );
 
   useEffect(() => {
@@ -713,12 +754,21 @@ export function App() {
 
   useEffect(() => {
     const offMenu = gf.onMenuCommand(handleCommand);
-    const offOpen = gf.onOpenFile((path) => void doOpenPath(path));
+    const offOpen = gf.onOpenFile(setPendingFile);
     return () => {
       offMenu();
       offOpen();
     };
-  }, [handleCommand, doOpenPath]);
+  }, [handleCommand]);
+
+  // Finder can send before startup has finished or while recovery is pending.
+  useEffect(() => {
+    if (!pendingFile || !booted || recovery || saving || libraryOpen || projectLibraryOpen ||
+        importState || exportOpen || aiDialogOpen || commandPaletteOpen || picker || aboutOpen || shortcutsOpen) return;
+    setPendingFile(null);
+    void doOpenPath(pendingFile);
+  }, [pendingFile,booted,recovery,saving,libraryOpen,projectLibraryOpen,importState,exportOpen,
+      aiDialogOpen,commandPaletteOpen,picker,aboutOpen,shortcutsOpen,doOpenPath]);
 
   // ---------- keyboard ----------
   useEffect(() => {
@@ -729,7 +779,7 @@ export function App() {
       return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || el.isContentEditable;
     };
     const onKeyDown = (e: KeyboardEvent) => {
-      if (document.querySelector(".modal-backdrop, .palette-backdrop, .studio-menu:popover-open")) return;
+      if (document.querySelector(".home, .modal-backdrop, .palette-backdrop, :popover-open")) return;
       if ((e.metaKey || e.ctrlKey) && e.shiftKey && e.key.toLowerCase()==="f") {
         e.preventDefault(); store.toggleFocus(); return;
       }
@@ -754,6 +804,7 @@ export function App() {
         return;
       }
       if (isEditable(e.target)) return;
+      if ((e.key==="Enter" || e.key===" ") && e.target instanceof HTMLButtonElement && e.target.matches(":focus-visible")) return;
       if (e.metaKey || e.ctrlKey) return;
       const state = store.getState();
       switch (e.key) {
@@ -870,17 +921,26 @@ export function App() {
   }, []);
 
   const discardRecovery = useCallback(async () => {
-    store.setRecovery(null);
-    await gf.autosaveClear();
-    setAutosaveAt(null);
     try {
-      const sample = await gf.sample();
-      loadResult(sample);
+      const sample = deserializeProject((await gf.sample()).json);
+      await gf.autosaveClear();
+      setBuiltIn(sample);
+      setAutosaveAt(null);
+      store.replaceProject(sample, {path:null,isSample:true});
+      compileRef.current?.schedule(0);
+      setPage("start");
       store.toast("已忽略自动保存", "info");
     } catch {
-      /* ignore */
+      store.toast("无法载入示例，已保留恢复记录", "error");
     }
-  }, [loadResult]);
+  }, []);
+
+  const openSample = useCallback(async () => {
+    const current = store.getState().ui;
+    if (current.isSample && !current.dirty) return enter();
+    try { loadResult(await gf.sample()); }
+    catch { store.toast("示例项目加载失败", "error"); }
+  }, [enter,loadResult]);
 
   // ---------- palette ----------
   const paletteActions: PaletteAction[] = useMemo(() => {
@@ -933,7 +993,6 @@ export function App() {
       { id: "shortcuts", group: "帮助", label: "键盘快捷键…", hint: "⌘/", run: () => store.setUI({ shortcutsOpen: true }) },
       { id: "about", group: "帮助", label: `关于 ${APP_NAME}`, run: () => store.setUI({ aboutOpen: true }) },
     ];
-    const recent = store.getState().ui.recent;
     for (const entry of recent.slice(0, 5)) {
       items.push({
         id: `recent-${entry.path}`,
@@ -944,7 +1003,7 @@ export function App() {
       });
     }
     return items;
-  }, [doCopy, doImport, doNew, doOpen, doOpenPath, doPaste, doSave, nextGlyph, openExport, togglePreview, theme]);
+  }, [recent,doCopy, doImport, doNew, doOpen, doOpenPath, doPaste, doSave, nextGlyph, openExport, togglePreview, theme]);
 
   const pickGlyph = useCallback(
     (name: string) => {
@@ -956,11 +1015,7 @@ export function App() {
   if (!booted) {
     return (
       <div className="boot-screen">
-        <div className="boot-logo">
-          <svg width="46" height="46" viewBox="0 0 24 24" fill="none">
-            <path d="M4 4.5h16v3h-6.6V20h-2.8V7.5H4z" fill="currentColor" />
-          </svg>
-        </div>
+        <BrandMark size={80} />
         <h1>{APP_NAME}</h1>
         <p>{APP_NAME_ZH} · 正在准备字体引擎…</p>
       </div>
@@ -971,19 +1026,23 @@ export function App() {
     <div className="app" style={{
       "--sidebar-w":layout.left+"px","--inspector-w":layout.right+"px","--preview-h":layout.bottom+"px"
     } as React.CSSProperties}>
-      <TitleBar onSave={()=>void doSave(false)} onExport={openExport} />
-      <Toolbar
+      {page !== "work" && <Home
+        current={page==="return" ? project : null} sample={builtIn} recent={recent}
+        dirty={dirty} onResume={enter} onOpen={()=>void doOpen()} onOpenPath={doOpenPath}
+        onNew={doNew} onSample={openSample} onImport={()=>void doImport()}
+        onLibrary={()=>setLibraryOpen(true)} onManage={()=>setProjectLibraryOpen(true)}
+        managing={projectLibraryOpen}
+      />}
+      {page !== "start" && <div className="workbench" inert={page !== "work" || !!recovery} aria-hidden={page !== "work" || !!recovery}>
+      <Toolbar onHome={returnHome} onSave={()=>void doSave(false)} onExport={openExport}
         onImport={() => void doImport()}
         onCommand={() => store.openCommandPalette(true)}
         onProjectLibrary={() => setProjectLibraryOpen(true)}
         onAiBatch={() => store.openAiDialog(true)}
       />
-      {recovery ? (
-        <RecoveryBanner payload={recovery} onRestore={restoreRecovery} onDiscard={() => void discardRecovery()} />
-      ) : null}
       <div className="workspace">
         {layout.sidebar && !focusMode && <><Sidebar onNewLibrary={() => setLibraryOpen(true)} /><Divider edge="left" /></>}
-        <main className="center">
+        <main className="center" key={store.session}>
           {view === "editor" ? (
             <EditorWorkspace onPickComponent={openComponentPicker} onOpenGlyph={(name) => store.setCurrentGlyph(name)} />
           ) : view === "overview" ? (
@@ -995,6 +1054,9 @@ export function App() {
         {layout.inspector && !focusMode && <><Divider edge="right" /><Inspector onPickComponent={openComponentFromInspector} /></>}
       </div>
       {!focusMode && previewOpen && <PreviewBar />}
+      <StatusBar autosaveAt={autosaveAt} />
+      </div>}
+      {recovery && <RecoveryBanner payload={recovery} onRestore={restoreRecovery} onDiscard={() => void discardRecovery()} />}
       <AiBatchDialog
         open={aiDialogOpen}
         onClose={() => store.openAiDialog(false)}
@@ -1003,7 +1065,6 @@ export function App() {
           store.setView("editor");
         }}
       />
-      <StatusBar autosaveAt={autosaveAt} />
       <CommandPalette
         open={commandPaletteOpen}
         actions={paletteActions}
@@ -1050,7 +1111,7 @@ export function App() {
         onPick={pickGlyph}
       />
       <Toast toast={toast} onClose={() => store.setUI({ toast: null })} />
-      {!glyphName || !currentGlyph(project, glyphName) ? (
+      {page === "work" && (!glyphName || !currentGlyph(project, glyphName)) ? (
         <div className="empty-overlay">选择或新建一个字形开始</div>
       ) : null}
     </div>

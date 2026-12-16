@@ -27,9 +27,9 @@ async function check(layout) {
       const id = ui.currentMasterId;
       const width = glyph => project.glyphs[glyph].layers[id].width;
       const kern = project.kerning.find(p => p.left === "A" && p.right === name)?.values[id] ?? 0;
-      const dpr = canvas.height / 210;
+      const dpr = canvas.height / canvas.clientHeight;
       const {leftX, rightX, baseline, scale} = layout(width("A"), width(name), kern,
-        project.font.unitsPerEm, canvas.width / dpr, 210, 26);
+        project.font.unitsPerEm, canvas.width / dpr, canvas.clientHeight, 26);
       const alpha = (origin, x, y) => ctx.getImageData(
         Math.floor((origin+x*scale)*dpr), Math.floor((baseline-y*scale)*dpr), 1, 1
       ).data[3];

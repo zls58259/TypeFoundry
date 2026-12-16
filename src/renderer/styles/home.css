@@ -1,0 +1,78 @@
+.home {
+  --gutter:clamp(32px,4vw,88px);
+  position:absolute;inset:0;z-index:12;background:var(--home);
+  display:grid;grid-template-columns:42% 58%;grid-template-rows:64px minmax(0,1fr);
+}
+.home button {display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.home-top {
+  grid-column:1/-1;display:flex;align-items:center;padding:0 28px 0 88px;
+  -webkit-app-region:drag;border-bottom:1px solid color-mix(in srgb,var(--text) 15%,transparent)
+}
+.home-top b {font:700 20px/1 "Helvetica Neue";letter-spacing:-.75px;margin-left:8px}
+.home-top>span {margin:2px auto 0 12px;color:var(--text-2);font-weight:600}
+.home-top button,.home-top .studio-menu {-webkit-app-region:no-drag}
+.home-top>button {padding:8px 12px;border-radius:6px;gap:6px}
+.home-top>button:hover {background:var(--hover)}
+#home-settings {inset:54px 48px auto auto}
+#home-settings button {justify-content:space-between}
+#home-settings .menu-label {border:0;margin:0}
+.home-browser {display:flex;flex-direction:column;padding:clamp(40px,7.2vh,96px) var(--gutter) 28px;min-width:0}
+.home-browser h1 {margin:0 0 clamp(22px,3.6vh,48px);font-size:clamp(40px,3.6vw,74px);font-weight:650;line-height:1.15;letter-spacing:-.045em}
+.home-actions {display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
+.home-actions button {font-size:14px;height:40px;border-radius:6px;font-weight:500}
+.home-actions button:nth-child(-n+2) {height:clamp(46px,6vh,60px);border:1px solid var(--text);font-size:15px;font-weight:600}
+.home-actions button:first-child {background:var(--text);color:var(--home)}
+.home-actions button:hover {background:var(--text);color:var(--home)}
+.home-actions button:first-child:hover {background:var(--lime);color:var(--black);border-color:var(--lime)}
+.home-tabs {display:flex;gap:24px;margin-top:clamp(28px,6vh,84px);border-bottom:1px solid color-mix(in srgb,var(--text) 23%,transparent)}
+.home-tabs button {color:var(--muted);height:46px;font-size:16px;font-weight:550}
+.home-tabs button[aria-pressed=true] {color:var(--text);box-shadow:inset 0 -2px var(--text)}
+.home-tabs button:last-child {margin-left:auto;font-size:12px;gap:4px}
+.home-tabs button:hover,.home-browser footer button:hover {color:var(--accent)}
+.home-search {margin:16px 0;display:flex;align-items:center;height:38px;background:color-mix(in srgb,var(--text) 5%,transparent);gap:8px;padding:0 12px;border-radius:6px;color:var(--muted)}
+.home-search input {flex:1;background:none;padding:6px 0;border:none}
+.home-search:focus-within {outline:2px solid var(--accent)}
+.home .home-search input:focus-visible {outline:none;box-shadow:none}
+.home-search kbd {font:12px var(--mono)}
+.home-list {flex:1;min-height:0;overflow:auto;padding:4px;margin:0 -4px}
+.home-list>button {width:100%;padding:10px 12px;gap:14px;min-height:64px;border-bottom:1px solid color-mix(in srgb,var(--text) 15%,transparent)}
+.home-list>button:hover {background:color-mix(in srgb,var(--text) 6%,transparent)}
+.home-list>button[aria-pressed=true] {background:var(--text);color:var(--home);border-radius:6px}
+.home-list>button svg {width:40px;height:40px;flex:none}
+.home-list>button[aria-pressed=true] svg {color:var(--lime)}
+html[data-theme="dark"] .home-list>button[aria-pressed=true] svg {color:var(--black)}
+.home-list strong {flex:1;text-align:left;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.home-list small {font-size:12px;opacity:.82}
+.home-empty {padding-block:24px;display:grid;justify-items:center;gap:12px;color:var(--muted)}
+.home-empty button {color:var(--accent)}
+.home-browser footer {display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);margin-top:20px}
+.home-browser footer button {color:var(--text);font-weight:600;font-size:14px}
+.home-browser footer span:last-child {font-family:var(--mono)}
+.poster {display:grid;grid-template-rows:minmax(0,1fr) clamp(104px,15vh,176px);overflow:hidden;background:var(--black);color:var(--paper)}
+.poster-art {position:relative;isolation:isolate;display:grid;place-items:center;container-type:size;overflow:hidden;background:var(--red);color:var(--black)}
+.poster-label,.poster-index {position:absolute;display:flex;align-items:center;font:600 12px/1 var(--mono);z-index:2}
+.poster-label {top:5.5%;left:6%;gap:16px}
+.poster-label b {font:700 16px/1 "PingFang SC"}
+.poster-index {bottom:6%;right:6%;gap:10px}
+.poster-index i {display:block;width:56px;height:1px;background:currentColor}
+.poster-glyph {width:min(88cqw,90cqh);aspect-ratio:1;position:relative;top:2.2%;animation:print 200ms ease-out}
+.poster-glyph>svg:first-of-type {display:block;width:100%;height:100%}
+.poster-orbit {position:absolute;width:63%;height:63%;top:32%;right:57%;border-radius:50%;background:var(--lilac);z-index:-2}
+.poster-rule {position:absolute;inset:7% -100% 7%;border-block:1px solid #12121088;z-index:-1}
+.poster-rule::before,.poster-rule::after {content:"";position:absolute;inset:-50% 39% -50% auto;border-right:1px solid #12121055}
+.poster-rule::after {right:61%}
+.poster-glyph .poster-star {position:absolute;right:0;top:0;width:26%;fill:var(--lime);transform:rotate(10deg)}
+.poster-bottom {display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 6%}
+.poster-bottom>div {min-width:0}
+.poster h2 {font-size:clamp(24px,2.35vw,48px);letter-spacing:-.04em;line-height:1.25;margin:0;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.poster-bottom p {font-size:13px;margin:8px 0 0;color:#c8c7bf}
+.poster .poster-open {flex:none;border-radius:6px;background:var(--lime);padding:0 22px;gap:18px;height:46px;color:var(--black);font-size:15px;font-weight:650}
+.poster .poster-open:hover {background:var(--paper)}
+@keyframes print {from{opacity:.6;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(max-height:750px){
+  .home-browser {padding-top:32px;padding-bottom:20px}
+  .home-tabs {margin-top:20px}
+  .home-search {margin-block:12px}
+  .home-list>button {min-height:56px;padding-block:6px}
+  .home-browser footer {margin-top:12px}
+}

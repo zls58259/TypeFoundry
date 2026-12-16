@@ -6,7 +6,6 @@ release/
 artifacts/
 assets/icon/TypeFoundry.iconset/
 assets/icon/icon.html
-assets/icon/icon-1024.png
 tools/.ct_validate
 *.bak
 .DS_Store

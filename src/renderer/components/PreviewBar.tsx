@@ -28,7 +28,14 @@ export function PreviewBar() {
   const currentGlyph = useStore((s) => s.project.glyphs[s.ui.currentGlyph]);
   const sampleText = useStore((s) => s.project.meta.sampleText);
   const family = compile.family;
-  const hasHan = useStore((s) => s.project.glyphOrder.some(name => s.project.glyphs[name].category === "Han" && s.project.glyphs[name].unicodes.length > 0));
+  const layout = useStore(s=>s.ui.layout);
+  const location = useStore(s=>s.ui.location);
+  const masters = useStore(s=>s.project.masters);
+  const minWeight = Math.min(...masters.map(m=>m.weight));
+  const maxWeight = Math.max(...masters.map(m=>m.weight));
+  const settled = useStore(()=>store.settledProject);
+  const hasHan = React.useMemo(()=>settled.glyphOrder.some(name =>
+    settled.glyphs[name].category === "Han" && settled.glyphs[name].unicodes.length > 0),[settled]);
   const autoText = buildAutoPreviewText(sampleText, currentGlyph, lastAiChars);
   const effectiveText = previewMode === "auto" ? autoText : text;
   if (!open) return null;
@@ -92,6 +99,20 @@ export function PreviewBar() {
               </button>
             ))}
           </div>
+        <div className="interp">
+        <span className="interp-label">预览字重</span>
+        <input
+          className="slider"
+          type="range"
+          min={minWeight}
+          max={maxWeight}
+          step={1} disabled={minWeight===maxWeight}
+            value={Math.min(maxWeight, Math.max(minWeight, location))}
+            onChange={(e) => store.setLocation(Number(e.target.value))}
+            aria-label="预览插值位置（不影响当前编辑主控）"
+          />
+          <span className="interp-value">{Math.round(location)}</span>
+        </div>
           <span className="preview-size">{size} px</span>
           <input
             className="mini-slider"
@@ -124,13 +145,13 @@ export function PreviewBar() {
             <div className="preview-text big" style={{ fontSize: size }}>
               {effectiveText || "Hamburgefontsiv"}
             </div>
-            <div className="preview-text small" style={{ fontSize: Math.max(13, Math.round(size * 0.3)) }}>
+            {layout.bottom >= 168 && <div className="preview-text small" style={{ fontSize: Math.max(13, Math.round(size * 0.3)) }}>
               {!family
                 ? "字体加载中…"
                 : hasHan
                   ? `${effectiveText} · 字库编辑 · 主控插值`
                   : "0123456789 — ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz"}
-            </div>
+            </div>}
           </>
         )}
       </div>
