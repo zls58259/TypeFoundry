@@ -1,18 +1,23 @@
 # Type Foundry｜铸字工场
 
-**免费开源的 macOS 字体编辑器**，支持中英文字库、轮廓编辑、多主控字重插值和字距调整。编辑时，Type Foundry 在后台编译 TTF，预览和导出共用同一份字体数据。
+**免费开源的 Windows 和 macOS 字体编辑器**，支持中英文字库、轮廓编辑、多主控字重插值和字距调整。编辑时，Type Foundry 在后台编译 TTF，预览和导出共用同一份字体数据。
 
-An open-source font editor for macOS with live TrueType previews, CJK character sets and multi-master interpolation.
+An open-source font editor for Windows and macOS with live TrueType previews, CJK character sets and multi-master interpolation.
 
-## [免费下载 macOS 版（Apple Silicon）](https://github.com/zls58259/TypeFoundry/releases/download/v0.15.0/TypeFoundry-0.15.0-mac-arm64.zip)
+## 免费下载 · 0.15.0 预览版
 
-**0.15.0 预览版 · 让字有节奏 · 约 117 MiB**　[发布说明](https://github.com/zls58259/TypeFoundry/releases/tag/v0.15.0) · [SHA-256 校验文件](https://github.com/zls58259/TypeFoundry/releases/download/v0.15.0/TypeFoundry-0.15.0-mac-arm64.zip.sha256) · [历史版本](https://github.com/zls58259/TypeFoundry/releases)
+[![下载 Windows x64 安装包](https://img.shields.io/badge/Windows_x64-下载_EXE-0067B8?style=for-the-badge)](https://github.com/zls58259/TypeFoundry/releases/download/v0.15.0/TypeFoundry-0.15.0-Setup-x64.exe)
+[![下载 macOS Apple Silicon 版](https://img.shields.io/badge/macOS_Apple_Silicon-下载_ZIP-121210?style=for-the-badge)](https://github.com/zls58259/TypeFoundry/releases/download/v0.15.0/TypeFoundry-0.15.0-mac-arm64.zip)
+
+**Windows 10 / 11（x64）** · [下载安装程序（97.5 MiB）](https://github.com/zls58259/TypeFoundry/releases/download/v0.15.0/TypeFoundry-0.15.0-Setup-x64.exe)。双击 `TypeFoundry-0.15.0-Setup-x64.exe`，按中文向导安装。此预览版尚未签名，未在 Windows 实机验证，请先核对发布页的 SHA-256。
+
+**macOS（Apple Silicon）** · [下载应用（约 117 MiB）](https://github.com/zls58259/TypeFoundry/releases/download/v0.15.0/TypeFoundry-0.15.0-mac-arm64.zip) · [发布说明](https://github.com/zls58259/TypeFoundry/releases/tag/v0.15.0) · [macOS SHA-256 校验文件](https://github.com/zls58259/TypeFoundry/releases/download/v0.15.0/TypeFoundry-0.15.0-mac-arm64.zip.sha256) · [历史版本](https://github.com/zls58259/TypeFoundry/releases)
 
 适用于搭载 Apple 芯片的 Mac，建议使用 macOS 14 或更高版本。解压 `TypeFoundry-0.15.0-mac-arm64.zip` 后，在独立文件夹内打开 `Type Foundry.app`。如已安装其他版本，请保留两者各自的文件夹。
 
 ![项目主页](docs/images/home.png)
 
-此预览版使用本地临时签名，尚未经过 Apple 公证。若 macOS 提示无法验证开发者，请先核对来源和文件完整性，并参阅 [Apple 的安全说明](https://support.apple.com/zh-cn/102445)。
+macOS 预览版使用本地临时签名，尚未经过 Apple 公证。若 macOS 提示无法验证开发者，请先核对来源和文件完整性，并参阅 [Apple 的安全说明](https://support.apple.com/zh-cn/102445)。
 
 [从源码运行](#快速开始) · [快捷键](docs/SHORTCUTS.md) · [测试](docs/TESTING.md) · [MIT 许可证](LICENSE) · [反馈问题](https://github.com/zls58259/TypeFoundry/issues)
 
