@@ -13,8 +13,8 @@ npm run site
 
 打开 <http://127.0.0.1:4173/website/>。
 
-默认下载地址指向 `../release/` 中的 v0.14.0 产物。发布到静态托管前，请修改
-[`site-config.js`](site-config.js) 中的 `downloadDmg`、`downloadZip`、`checksum` 和 `siteUrl`。
+官网默认使用 GitHub Releases 的 v0.15.0 Windows x64 EXE 与 macOS Apple Silicon ZIP 下载链接。
+每次发布请同步 [`site-config.js`](site-config.js) 中的版本、下载地址、校验文件和发布说明，以及 `index.html` 的无脚本回退链接与版本文案；运行 `npm run check:site` 检查一致性。
 
 ## 检查
 
@@ -26,15 +26,15 @@ npm run check:site
 
 ## 部署
 
-把 `website/` 和 `release/` 中的下载文件部署到同一个站点根目录，或把
-`site-config.js` 中的下载 URL 替换为 CDN 地址。网站必须通过 HTTPS 提供服务。
+将 `website/` 部署到静态站点根目录即可，安装包默认由官方 GitHub Releases 提供。
+如使用自己的 CDN，请同步配置与 HTML 回退链接，并将 `siteUrl` 和 HTML 中的示例站点元数据替换为实际 HTTPS 域名。
 
 需要保留 `assets/` 目录；`og.jpg` 为 1200×630 分享图。
 
 ## 设计与版权
 
 - 页面使用 Type Foundry 自己的深色产品截图和图标。
-- 深色截图由应用自身截图生成，没有用户项目数据。
+- 深色截图由应用自身截图生成，没有用户项目数据。主编辑器截图使用 v0.15.0 版本，其余功能演示图保留原有暗色主题。
 - `assets/yong-blueprint.svg` 从 `assets/seed/TypeFoundryCNSSeed-Regular.ttf` 的
   `U+6C38` 提取轮廓和钢笔锚点，字体参考来自 Noto Sans SC / SIL OFL 1.1；
   可用 `.venv/bin/python scripts/make-yong-blueprint.py` 重新生成。
