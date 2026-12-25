@@ -97,19 +97,6 @@ macOS 预览版使用本地临时签名，尚未经过 Apple 公证。若 macOS 
 |---|---|---|
 | ![插值](docs/images/interpolation.png) | ![浅色](docs/images/light.png) | ![字距](docs/images/kerning.png) |
 
-## 官网
-
-仓库内包含一个零依赖暗色静态官网：黑/炭灰 + 荧光绿，主背景为「永」字钢笔锚点 SVG 图纸，使用本地深色产品截图和下载产物：
-
-```bash
-npm run site       # http://127.0.0.1:4173/website/
-npm run check:site
-```
-
-官网源码在 [`website/`](website/)，部署前修改 [`website/site-config.js`](website/site-config.js) 中的下载地址和站点 URL。更多说明见 [website/README.md](website/README.md)。
-
-![Type Foundry 官网](docs/images/website.png)
-
 ## 快速开始
 
 ### 从源码运行
