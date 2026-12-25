@@ -3,31 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Type Foundry｜铸字工场 — 实时编译的 macOS 字体编辑器</title>
-  <meta name="description" content="Type Foundry 是一个为屏幕时代打造的 macOS 字体编辑器：实时编译真实 TTF、矢量字形编辑、可调圆角、布尔路径、AI 风格补全与实时字偶间距。" />
+  <title>Type Foundry｜铸字工场 — 实时编译的 Windows 与 macOS 字体编辑器</title>
+  <meta name="description" content="Type Foundry 是一个为屏幕时代打造的 Windows 与 macOS 字体编辑器：实时编译真实 TTF、矢量字形编辑、可调圆角、布尔路径、AI 风格补全与实时字偶间距。" />
   <meta name="theme-color" content="#070809" />
   <link rel="canonical" href="https://typefoundry.example/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Type Foundry｜把字形，做成字体。" />
-  <meta property="og:description" content="实时编译、AI 风格补全、字偶间距与中文字库。为屏幕时代打造的 macOS 字体编辑器。" />
+  <meta property="og:description" content="实时编译、AI 风格补全、字偶间距与中文字库。为屏幕时代打造的 Windows 与 macOS 字体编辑器。" />
   <meta property="og:image" content="https://typefoundry.example/assets/og.jpg" />
   <meta property="og:url" content="https://typefoundry.example/" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Type Foundry｜把字形，做成字体。" />
-  <meta name="twitter:description" content="实时编译、AI 风格补全、字偶间距与中文字库。为屏幕时代打造的 macOS 字体编辑器。" />
+  <meta name="twitter:description" content="实时编译、AI 风格补全、字偶间距与中文字库。为屏幕时代打造的 Windows 与 macOS 字体编辑器。" />
   <meta name="twitter:image" content="https://typefoundry.example/assets/og.jpg" />
-  <link rel="icon" href="assets/favicon.svg?v=0.14.0" type="image/svg+xml" />
-  <link rel="icon" href="assets/favicon-32.png?v=0.14.0" sizes="32x32" type="image/png" />
-  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=0.14.0" />
+  <link rel="icon" href="assets/favicon.svg?v=0.15.0" type="image/svg+xml" />
+  <link rel="icon" href="assets/favicon-32.png?v=0.15.0" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=0.15.0" />
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
       "name": "Type Foundry",
       "alternateName": "铸字工场",
-      "operatingSystem": "macOS 14+",
+      "operatingSystem": "Windows 10/11 (x64), macOS 14+ (Apple Silicon)",
+      "softwareVersion": "0.15.0",
       "applicationCategory": "DesignApplication",
-      "description": "为屏幕时代打造的 macOS 字体编辑器，支持实时编译、矢量字形、AI 风格补全与字偶间距。"
+      "description": "为屏幕时代打造的 Windows 与 macOS 字体编辑器，支持实时编译、矢量字形、AI 风格补全与字偶间距。"
     }
   </script>
   <link rel="stylesheet" href="styles.css" />
@@ -58,8 +59,8 @@
         <a href="#faq">FAQ</a>
       </div>
       <div class="nav-actions">
-        <span class="nav-version" data-version>v0.14.0</span>
-        <a class="button button-ink nav-download" href="#download" data-download="dmg">下载 macOS 版</a>
+        <span class="nav-version" data-version>v0.15.0</span>
+        <a class="button button-ink nav-download" href="#download">免费下载</a>
         <button class="menu-toggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="mobile-menu">
           <span></span><span></span>
         </button>
@@ -71,7 +72,7 @@
       <a href="#workflow">工作流</a>
       <a href="#download">下载</a>
       <a href="#faq">FAQ</a>
-      <a class="button button-acid" href="#download" data-download="dmg">下载 macOS 版</a>
+      <a class="button button-acid" href="#download">免费下载</a>
     </div>
   </header>
 
@@ -87,19 +88,19 @@
           <span class="hero-accent">做成<em>字体</em>。</span>
         </h1>
         <p class="hero-lede" data-reveal>
-          Type Foundry 是一个为屏幕时代打造的 <span class="no-break">macOS 字体编辑器</span>。画轮廓、调字距、生成整批风格，
+          Type Foundry 是一个为屏幕时代打造的 Windows 与 macOS <span class="no-break">字体编辑器</span>。画轮廓、调字距、生成整批风格，
           <strong class="no-break">实时编译成真实 TTF</strong>。
         </p>
         <div class="hero-actions" data-reveal>
-          <a class="button button-acid button-lg" href="#download" data-download="dmg">
-            <span>下载 macOS 版</span>
+          <a class="button button-acid button-lg" href="#download">
+            <span>免费下载</span>
             <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2.5v9M5.5 8 9 11.5 12.5 8M3 13.5v2h12v-2" /></svg>
           </a>
           <a class="button button-quiet button-lg" href="#features">看看它能做什么 <span aria-hidden="true">↓</span></a>
         </div>
         <div class="hero-meta" data-reveal>
-          <span data-version>v0.14.0</span>
-          <span>macOS Apple Silicon</span>
+          <span data-version>v0.15.0</span>
+          <span data-platform>Windows x64 · Mac Apple Silicon</span>
           <span>本地优先</span>
         </div>
         <div class="hero-proof" data-reveal>
@@ -203,7 +204,7 @@
             <div><span>02</span><p><strong>AI 只做风格规划</strong>可编辑轮廓由本地参考字体生成。</p></div>
             <div><span>03</span><p><strong>你可以继续改</strong>一次应用，一次撤销，随时回到节点编辑。</p></div>
           </div>
-          <a class="button button-acid button-lg" href="#download" data-download="dmg">下载并试试 AI <span aria-hidden="true">↗</span></a>
+          <a class="button button-acid button-lg" href="#download">下载并试试 AI <span aria-hidden="true">↗</span></a>
         </div>
         <div class="ai-visual" data-reveal>
           <div class="ai-frame">
@@ -229,11 +230,11 @@
           <span class="step-no">01</span>
           <div class="step-icon" aria-hidden="true">⌘N</div>
           <h3>建立字库</h3>
-          <p>英文、中文或自定义字符集。带入标准字参考，或从空白开始。</p>
+          <p>英文、中文或自定义字符集。带入标准字参考，或从空白开始。Mac ⌘N / Windows Ctrl+N。</p>
         </article>
         <article class="step" data-reveal>
           <span class="step-no">02</span>
-          <div class="step-icon" aria-hidden="true">⌘V</div>
+          <div class="step-icon" aria-hidden="true">V</div>
           <h3>画、调、补</h3>
           <p>矢量编辑、布尔路径、AI 补全、实时字距。所有工具留在画布两侧。</p>
         </article>
@@ -241,7 +242,7 @@
           <span class="step-no">03</span>
           <div class="step-icon" aria-hidden="true">⌘E</div>
           <h3>导出真实字体</h3>
-          <p>选择实例或插值位置导出 TTF，写入 GPOS 与 kern。预览和导出使用同一份字节。</p>
+          <p>选择实例或插值位置导出 TTF，写入 GPOS 与 kern。预览和导出使用同一份字节。Mac ⌘E / Windows Ctrl+E。</p>
         </article>
       </div>
       <div class="workflow-line" aria-hidden="true"><span></span></div>
@@ -251,12 +252,12 @@
       <div class="showcase-head">
         <p class="eyebrow" data-reveal>THE WORKBENCH</p>
         <h2 id="showcase-title" data-reveal>工具在手上，<br />画布在眼前。</h2>
-        <p class="section-lede" data-reveal>Illustrator 风格的画布工具条、上下文参数栏与右侧路径动作。没有藏在第三层菜单里的常用操作。</p>
+        <p class="section-lede" data-reveal>Illustrator 风格的画布工具条、上下文参数栏与右侧路径动作。没有藏在第三层菜单里的常用操作。新版首页支持真实字形样张、搜索最近项目与快速打开内置示例；预览区也可独立调整字重。</p>
       </div>
       <div class="showcase-grid">
         <figure class="show-main" data-reveal data-zoom="assets/editor.png">
           <img src="assets/editor.png" alt="Type Foundry 编辑器完整界面" loading="lazy" />
-          <figcaption><span>Vector editor</span><span>⌘1</span></figcaption>
+          <figcaption><span>Vector editor</span><span>LIVE TTF</span></figcaption>
         </figure>
         <figure data-reveal data-zoom="assets/tooltips.png">
           <img src="assets/tooltips.png" alt="工具栏悬停说明" loading="lazy" />
@@ -277,24 +278,31 @@
         <div class="download-copy" data-reveal>
           <p class="eyebrow light">GET TYPE FOUNDRY</p>
           <h2 id="download-title">把下一套字体，<br /><em>做出来。</em></h2>
-          <p class="section-lede light">一个本地优先的字体工作台。无订阅页面、无云端项目、无跟踪脚本。</p>
+          <p class="section-lede light">一个本地优先的字体工作台。免费开源，无订阅页面、无云端项目、无跟踪脚本。<span data-version>v0.15.0</span> 预览版现已支持双平台下载。</p>
           <div class="download-actions">
-            <a class="button button-acid button-lg" href="#" data-download="dmg">
-              <span>下载 for macOS</span>
-              <span class="button-sub" data-version>v0.14.0</span>
+            <a class="button button-acid button-lg" href="https://github.com/zls58259/TypeFoundry/releases/download/v0.15.0/TypeFoundry-0.15.0-Setup-x64.exe" data-download="windows">
+              <span>下载 Windows 版</span>
+              <span class="button-sub">EXE · x64</span>
             </a>
-            <a class="button button-outline-light button-lg" href="#" data-download="zip">下载 ZIP</a>
+            <a class="button button-outline-light button-lg" href="https://github.com/zls58259/TypeFoundry/releases/download/v0.15.0/TypeFoundry-0.15.0-mac-arm64.zip" data-download="mac">
+              <span>下载 macOS 版</span>
+              <span class="button-sub">ZIP · arm64</span>
+            </a>
           </div>
           <div class="download-meta">
-            <span>macOS 14+ · Apple Silicon</span>
-            <a href="#" data-download="checksum">SHA-256 校验</a>
+            <span data-version>v0.15.0</span>
+            <span>Windows 10 / 11 x64 · macOS 14+ Apple Silicon</span>
+            <a href="https://github.com/zls58259/TypeFoundry/releases/tag/v0.15.0" data-download="release">发布说明 / Windows SHA-256</a>
+            <a href="https://github.com/zls58259/TypeFoundry/releases/download/v0.15.0/TypeFoundry-0.15.0-mac-arm64.zip.sha256" data-download="macChecksum">Mac SHA-256 校验文件</a>
           </div>
         </div>
         <div class="download-note" data-reveal>
           <span class="note-mark">!</span>
           <div>
-            <strong>首次打开提示</strong>
-            <p>应用为 ad-hoc 签名、未做 Apple 公证。若 Gatekeeper 拦截，请右键应用 →「打开」。</p>
+            <strong>预览版 · 安装提示</strong>
+            <p>Windows：运行 EXE，按中文向导安装。此版尚未签名，未在 Windows 实机验证，请先核对发布页 SHA-256。</p>
+            <p>Mac：解压 ZIP 后打开 Type Foundry.app。本地签名，尚未经过 Apple 公证；如遇系统提示，请核对来源与文件完整性，并参阅 <a href="https://support.apple.com/zh-cn/102445">Apple 安全说明</a>。</p>
+            <p>旧版可与新版分开保存；新版使用独立数据目录。打开旧项目后建议先另存副本。</p>
           </div>
         </div>
       </div>
@@ -309,7 +317,7 @@
       <div class="faq-list">
         <details data-reveal>
           <summary>支持 Windows 吗？<span>+</span></summary>
-          <p>当前构建面向 macOS Apple Silicon（arm64），需要 macOS 14 或更高版本。Windows 版本尚未提供。</p>
+          <p><span data-version>v0.15.0</span> 提供 Windows 10 / 11 x64 安装版（尚未签名，未在 Windows 实机验证），以及 macOS Apple Silicon（arm64）ZIP 版（建议 macOS 14 或更高版本）。请在下载区选择对应平台。</p>
         </details>
         <details data-reveal>
           <summary>AI 功能内置 API Key 吗？<span>+</span></summary>

@@ -1041,3 +1041,9 @@ p { line-height: 1.7; }
   .yong-hero { transform: rotate(-8deg); }
   .yong-ai { transform: rotate(7deg); }
 }
+
+/* Installation help links in the existing download panel. */
+.download-note a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.download-note strong { font-size: 12px; }
+.download-note p { font-size: 12px; line-height: 1.65; color: rgba(10, 13, 5, .77); }
+.download-meta { font-size: 10px; color: rgba(10, 13, 5, .72); }

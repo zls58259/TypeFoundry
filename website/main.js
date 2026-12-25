@@ -16,22 +16,19 @@
 
   // Download links
   const downloadMap = {
-    dmg: config.downloadDmg,
-    zip: config.downloadZip,
-    checksum: config.checksum,
+    windows: config.downloadWindows,
+    mac: config.downloadMac,
+    macChecksum: config.macChecksum,
+    release: config.releaseNotes,
   };
   doc.querySelectorAll("[data-download]").forEach((el) => {
     const key = el.getAttribute("data-download");
     const url = downloadMap[key];
     if (!url) {
-      el.setAttribute("aria-disabled", "true");
-      el.addEventListener("click", (event) => event.preventDefault());
+      // Preserve the static fallback URL if configuration is unavailable.
       return;
     }
     el.setAttribute("href", url);
-    if (key === "dmg" || key === "zip") {
-      el.setAttribute("download", "");
-    }
   });
 
   // Year

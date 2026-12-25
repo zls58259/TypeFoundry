@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -21,8 +22,6 @@ for (const token of ["viewport", "description", "og:image", "twitter:card", "app
   if (!html.includes(token)) errors.push(`missing meta/SEO token: ${token}`);
 }
 if (!/lang=["']zh-CN["']/.test(html)) errors.push("html lang is not zh-CN");
-if (!html.includes("data-download=\"dmg\"")) errors.push("missing DMG data-download");
-if (!html.includes("data-download=\"checksum\"")) errors.push("missing checksum link");
 if (!main.includes("downloadMap")) errors.push("main.js does not map download config");
 if (!main.includes("window.TYPEFOUNDRY_SITE")) errors.push("main.js does not read TYPEFOUNDRY_SITE");
 if (!config.includes("window.TYPEFOUNDRY_SITE")) errors.push("site-config missing TYPEFOUNDRY_SITE");
@@ -73,9 +72,42 @@ for (const { ref, dir } of refs) {
   if (!fs.existsSync(resolved)) errors.push(`missing local asset: ${ref}`);
 }
 
-for (const key of ["downloadDmg", "downloadZip", "checksum", "version", "siteUrl"]) {
-  if (!new RegExp(`${key}:`).test(config)) errors.push(`site-config missing ${key}`);
+// Keep release configuration, HTML fallbacks, and advertised version synchronized.
+const context = { window: {} };
+vm.runInNewContext(config, context, { timeout: 1000 });
+const release = context.window.TYPEFOUNDRY_SITE || {};
+const packageVersion = JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "utf8")).version;
+if (release.version !== packageVersion) errors.push("site version does not match package version");
+if (!release.platform || !release.siteUrl) errors.push("missing platform or site URL");
+const linkConfig = {
+  windows: "downloadWindows",
+  mac: "downloadMac",
+  macChecksum: "macChecksum",
+  release: "releaseNotes",
+};
+const found = new Set();
+for (const match of html.matchAll(/<a\b[^>]*data-download="([^"]+)"[^>]*>/g)) {
+  const key = match[1];
+  const url = match[0].match(/href="([^"]+)"/)?.[1];
+  if (!linkConfig[key] || !release[linkConfig[key]]) {
+    errors.push(`unknown or missing download configuration: ${key}`);
+    continue;
+  }
+  found.add(key);
+  if (url !== release[linkConfig[key]]) errors.push(`static download URL out of sync: ${key}`);
+  if (!url?.includes(`/v${packageVersion}`)) errors.push(`download URL version out of sync: ${key}`);
+  if (!main.includes(`config.${linkConfig[key]}`)) errors.push(`missing JS download mapping: ${key}`);
 }
+for (const key of Object.keys(linkConfig)) {
+  if (!found.has(key)) errors.push(`missing download link: ${key}`);
+}
+for (const match of html.matchAll(/data-version>([^<]+)</g)) {
+  if (match[1] !== `v${packageVersion}`) errors.push(`version fallback out of sync: ${match[1]}`);
+}
+if (!release.downloadWindows?.endsWith(".exe") || !release.downloadMac?.endsWith(".zip")) {
+  errors.push("Windows/macOS download extensions do not match");
+}
+if (!html.includes(`"softwareVersion": "${packageVersion}"`)) errors.push("SEO version out of sync");
 
 for (const item of warnings) console.warn(`[site] warning: ${item}`);
 if (errors.length) {
